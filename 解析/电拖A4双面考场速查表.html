@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>电机拖动基础 · 单张A4双面考场速查表</title>
+<style>
+  @page {
+    size: 297mm 210mm;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+    font-family: "Microsoft YaHei", "SimHei", "PingFang SC", sans-serif;
+  }
+  .page {
+    width: 297mm;
+    height: 210mm;
+    padding: 4.2mm 4.2mm 4.0mm 4.2mm;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    background: #fff;
+  }
+  #page1 {
+    font-size: 5.25pt;
+    line-height: 1.182;
+  }
+  #page2 {
+    font-size: 5.27pt;
+    line-height: 1.179;
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .topbar {
+    height: 3.8mm;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 5.5pt;
+    line-height: 3.8mm;
+    padding: 0 2mm;
+    margin-bottom: 1.2mm;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 0.8mm;
+  }
+  .cols {
+    height: 196.6mm;
+    column-count: 5;
+    column-gap: 1.6mm;
+    column-rule: 0.35pt solid #cbd5e1;
+    column-fill: auto;
+  }
+  .sec-hd {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 5.8pt;
+    line-height: 1.15;
+    padding: 0.7mm 1.2mm;
+    margin: 0.9mm 0 0.7mm 0;
+    border-radius: 0.6mm;
+    break-after: avoid;
+  }
+  .sec-hd:first-child { margin-top: 0; }
+  .dc { background: #1B365D; }
+  .tx { background: #0F5257; }
+  .im { background: #4A235A; }
+  .sy { background: #7A1C1C; }
+
+  .box {
+    border: 0.4pt solid #cbd5e1;
+    border-radius: 0.6mm;
+    padding: 0.7mm 1mm;
+    margin-bottom: 0.9mm;
+    background: #ffffff;
+  }
+  .dc-bg { background: #f0f6ff; border-color: #93c5fd; }
+  .tx-bg { background: #f0fdfa; border-color: #5eead4; }
+  .im-bg { background: #faf5ff; border-color: #d8b4fe; }
+  .sy-bg { background: #fff5f5; border-color: #fca5a5; }
+  .warn {
+    background: #fffbeb;
+    border: 0.7pt solid #c0392b;
+  }
+  .qa {
+    background: #ffffff;
+    border-color: #cbd5e1;
+  }
+  .ex {
+    border: 0.45pt solid #cbd5e1;
+    border-left-width: 1.6pt;
+    border-radius: 0.5mm;
+    padding: 0.68mm 0.95mm;
+    margin-bottom: 0.95mm;
+    background: #ffffff;
+    break-inside: avoid-column;
+  }
+  .dc-b { border-left-color: #1B365D; }
+  .tx-b { border-left-color: #0F5257; }
+  .im-b { border-left-color: #4A235A; }
+  .sy-b { border-left-color: #7A1C1C; }
+
+  .ex-t {
+    font-weight: bold;
+    font-size: 5.45pt;
+    color: #0f172a;
+    border-bottom: 0.3pt dashed #cbd5e1;
+    margin-bottom: 0.35mm;
+    padding-bottom: 0.2mm;
+  }
+  .pit {
+    color: #b91c1c;
+    font-weight: bold;
+  }
+  .m {
+    font-family: "Cambria Math", "Times New Roman", "Microsoft YaHei", serif;
+    font-weight: 600;
+  }
+  sub, sup {
+    font-size: 72%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sup { top: -0.38em; }
+  sub { bottom: -0.22em; }
+
+  table.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.4mm 0 0.2mm 0;
+    font-size: 92%;
+  }
+  table.tbl th, table.tbl td {
+    border: 0.35pt solid #94a3b8;
+    padding: 0.3mm 0.5mm;
+    vertical-align: top;
+    line-height: 1.1;
+  }
+  table.tbl th {
+    background: #e2e8f0;
+    font-weight: bold;
+    text-align: left;
+  }
+  .diag {
+    display: block;
+    margin: 0.5mm 0 0.8mm 0;
+    break-inside: avoid;
+    font-family: Arial, "Microsoft YaHei", sans-serif;
+  }
+  b { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="page" id="page1">
+  <div class="topbar">
+    <span><b>电机拖动基础 · 考场半开卷速查表（正面）</b> — 核心体系公式 · 全套矢量作图（含变压器阻/感/容预警）· 前面抄写小题全集</span>
+    <span>Ch2-3直流(蓝) | Ch4变压器(青) | Ch5-6异步(紫) | Ch7-8同步(红)</span>
+  </div>
+  <div class="cols" id="cols1">
+
+    <!-- ==================== ZONE 1: DC MACHINE ==================== -->
+    <div class="sec-hd dc">Ch2-3 直流电机原理与拖动 (DCM)</div>
+
+    <div class="box dc-bg">
+      <b>核心基本方程（电动机惯例）与磁路</b><br>
+      • 额定：<span class="m">P<sub>N</sub>=U<sub>N</sub>I<sub>N</sub>η<sub>N</sub></span>（轴机械功率）；<span class="m">Ω=2πn/60</span>；<span class="m">T=9.55P<sub>(W)</sub>/n = 9550P<sub>(kW)</sub>/n</span>；电角 <span class="m">θ<sub>e</sub>=pθ<sub>m</sub>, ω=pΩ</span><br>
+      • 磁路欧姆定律：<span class="m">Φ=BS=F<sub>m</sub>/R<sub>m</sub>, R<sub>m</sub>=l/(μS)</span>；每极导体 <span class="m">N/(2p)</span>，单叠绕组 <span class="m">p=a</span>（<span class="m">p</span> 增不改 <span class="m">K<sub>T</sub></span>）<br>
+      • <b>四基本方程</b>：① <span class="m">T<sub>em</sub>=K<sub>T</sub>ΦI<sub>a</sub></span> (<span class="m">K<sub>T</sub>=pN/(2πa)</span>)；② <span class="m">E<sub>a</sub>=K<sub>e</sub>Φn</span> (<span class="m">K<sub>e</sub>=pN/(60a)</span>)；<b><span class="m">K<sub>T</sub>/K<sub>e</sub>=C<sub>T</sub>/C<sub>e</sub>=9.55</span></b>；③ 稳态电势 <span class="m">U=E<sub>a</sub>+I<sub>a</sub>R<sub>a</sub></span>；④ 功率链：<span class="m">P<sub>1</sub>=UI<sub>a</sub> → P<sub>cua</sub>=I<sub>a</sub>²R<sub>a</sub> → P<sub>em</sub>=E<sub>a</sub>I<sub>a</sub>=T<sub>em</sub>Ω → P<sub>0</sub>(风摩铁耗) → P<sub>2</sub>=P<sub>em</sub>-P<sub>0</sub>=TΩ</span>；<b><span class="m">T=T<sub>em</sub>-T<sub>0</sub></span></b>。<br>
+      • <b><span class="m">R<sub>a</sub></span> 估算</b>：<span class="m">I<sub>N</sub>²R<sub>a</sub>=(0.5~0.75)(1-η<sub>N</sub>)U<sub>N</sub>I<sub>N</sub></span>（例题多取0.5）；<b><span class="m">C<sub>e</sub>=(U<sub>N</sub>-I<sub>N</sub>R<sub>a</sub>)/n<sub>N</sub></span></b>；<span class="m">n<sub>0</sub>=U/C<sub>e</sub></span>。<br>
+      • <b>他励特性</b>：转速 <span class="m">n=U/(K<sub>e</sub>Φ)-R<sub>a</sub>I<sub>a</sub>/(K<sub>e</sub>Φ)</span>；机械 <b><span class="m">n=U/(K<sub>e</sub>Φ)-R<sub>a</sub>T/(K<sub>e</sub>K<sub>T</sub>Φ²)=n<sub>0</sub>-Δn</span></b>；两点作图 <span class="m">(0, n<sub>0</sub>)</span> 与 <span class="m">(T<sub>N</sub>, n<sub>N</sub>)</span>。<br>
+      • <b>串励</b>(<span class="m">I<sub>f</sub>=I<sub>a</sub></span>)：线性区 <span class="m">Φ∝I<sub>a</sub></span>，<span class="m">T<sub>em</sub>=K<sub>T</sub>CI<sub>a</sub>²</span>，<span class="m">n=C<sub>1</sub>U/√T - C<sub>2</sub>R<sub>a</sub></span>（双曲线很软）；严禁空载/皮带传动（防飞车）！
+    </div>
+
+    <div class="box">
+      <b>拖动运动、稳定性与起动/调速</b><br>
+      • 运动方程：<span class="m">T-T<sub>L</sub>=J dΩ/dt=(GD²/375) dn/dt</span>；匀速 <span class="m">T=T<sub>L</sub></span>。机电常数：<span class="m">T<sub>m</sub>=GD²R<sub>a</sub>/(375C<sub>e</sub>C<sub>T</sub>)</span>。<br>
+      • 负载三类：恒转矩 <span class="m">|T<sub>L</sub>|=C</span>（反抗性总阻运动；位能性方向恒定）；恒功率 <span class="m">T<sub>L</sub>n=C</span>；通风机 <span class="m">T<sub>L</sub>=Cn²</span>。<br>
+      • 稳定运行条件：<span class="m">dT/dn &lt; dT<sub>L</sub>/dn</span>（恒转矩负载即 <span class="m">dT/dn&lt;0</span>）。去磁电枢反应重载使特性上翘→不稳。<br>
+      • <b>起动限流</b>（<span class="m">I<sub>am</sub>=λ<sub>i</sub>I<sub>N</sub></span>）：① 串阻 <span class="m">R<sub>c</sub>=U/I<sub>am</sub>-R<sub>a</sub></span>；② 降压 <span class="m">U<sub>st</sub>=I<sub>am</sub>R<sub>a</sub></span>；③ 闭环恒流起动时间最短。<br>
+      • <b>调速指标</b>：最大静差率 <span class="m">S<sub>max</sub>=Δn<sub>N</sub>/n<sub>0min</sub>=(n<sub>0min</sub>-n<sub>min</sub>)/n<sub>0min</sub></span>；调速范围 <span class="m">D=n<sub>max</sub>/n<sub>min</sub>=n<sub>N</sub>S<sub>max</sub>/[(1-S<sub>max</sub>)Δn<sub>N</sub>]</span>。
+      <table class="tbl">
+        <tr><th>调速方法</th><th>特性变化</th><th>适用区间/性质</th><th>优缺点</th></tr>
+        <tr><td>串电阻 <span class="m">R<sub>c</sub></span></td><td><span class="m">n<sub>0</sub></span>不变,斜率变陡(变软)</td><td><span class="m">n&lt;n<sub>N</sub></span> 恒转矩</td><td>简单但损耗大效率低</td></tr>
+        <tr><td>降电枢压 <span class="m">U</span></td><td>斜率不变(平行下移)</td><td><span class="m">n&lt;n<sub>N</sub></span> 恒转矩</td><td>平滑无级,静差小,极优</td></tr>
+        <tr><td>弱磁 <span class="m">Φ&lt;Φ<sub>N</sub></span></td><td><span class="m">n<sub>0</sub>↑</span>,斜率变陡(<span class="m">1/Φ²</span>)</td><td><span class="m">n&gt;n<sub>N</sub></span> 恒功率</td><td><span class="m">I<sub>a</sub>=I<sub>N</sub></span>时 <span class="m">T<sub>max</sub>↓</span>,<span class="m">P</span>恒定</td></tr>
+      </table>
+      <b>三种制动速查（电动机惯例 <span class="m">U=E<sub>a</sub>+I<sub>a</sub>R<sub>∑</sub></span>）</b>：
+      <table class="tbl">
+        <tr><th>制动类型</th><th>实现与判定条件</th><th>代入符号(设正转惯例)</th><th>机械特性 / 功率特征</th></tr>
+        <tr><td>回馈(再生)</td><td><span class="m">E<sub>a</sub>&gt;U</span> 即 <span class="m">n&gt;n<sub>0</sub></span>(降压或位能超速)</td><td><span class="m">U&gt;0, n&gt;0, I<sub>a</sub>&lt;0</span></td><td><span class="m">n=U/C<sub>e</sub>-(R<sub>a</sub>+R<sub>c</sub>)T/(C<sub>e</sub>C<sub>T</sub>)</span>; 机械能回馈电网</td></tr>
+        <tr><td>电源反接</td><td><span class="m">U</span>突反接(或励磁反向);必须串<span class="m">R<sub>c</sub></span></td><td><span class="m">U=-U<sub>N</sub>, n&gt;0, E<sub>a</sub>&gt;0, I<sub>a</sub>&lt;0</span></td><td><span class="m">n=-U/C<sub>e</sub>-(R<sub>a</sub>+R<sub>c</sub>)T/(C<sub>e</sub>C<sub>T</sub>)</span>; <span class="m">n=0</span>不切必反转</td></tr>
+        <tr><td>倒拉反接</td><td>位能大负载+电枢串大<span class="m">R<sub>c</sub></span>(<span class="m">R<sub>c</sub>&gt;U/I<sub>a</sub>-R<sub>a</sub></span>)</td><td><span class="m">U=+U<sub>N</sub>, n&lt;0, E<sub>a</sub>&lt;0, I<sub>a</sub>&gt;0</span></td><td>电机在IV象限匀速下放重物；<span class="m">P<sub>轴</sub>+P<sub>电</sub></span>全耗于电阻</td></tr>
+        <tr><td>能耗制动</td><td>断电源 <span class="m">U=0</span>，电枢串 <span class="m">R<sub>c</sub></span></td><td><span class="m">U=0, n&gt;0, I<sub>a</sub>&lt;0</span>(反抗)</td><td><span class="m">n=-(R<sub>a</sub>+R<sub>c</sub>)T/(C<sub>e</sub>C<sub>T</sub>)</span>; 机械能全耗于电阻</td></tr>
+      </table>
+    </div>
+
+    
+<svg viewBox="0 0 360 118" width="100%" class="diag" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arB" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#1B365D"/></marker>
+    <marker id="arR" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#C0392B"/></marker>
+    <marker id="arK" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#222"/></marker>
+  </defs>
+  <!-- Panel A: DCM Equivalent Circuit -->
+  <rect x="1" y="1" width="114" height="116" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="58" y="9" text-anchor="middle" font-size="6.4" font-weight="bold" fill="#1B365D">他励DCM惯例电路</text>
+  <line x1="16" y1="22" x2="64" y2="22" stroke="#111" stroke-width="0.9"/>
+  <rect x="33" y="18.5" width="15" height="7" fill="#fff" stroke="#111" stroke-width="0.8"/>
+  <text x="40.5" y="16.2" text-anchor="middle" font-size="5.8">R<tspan dy="1.2" font-size="72%">a</tspan></text>
+  <line x1="16" y1="68" x2="64" y2="68" stroke="#111" stroke-width="0.9"/>
+  <line x1="64" y1="22" x2="64" y2="36" stroke="#111" stroke-width="0.9"/>
+  <line x1="64" y1="54" x2="64" y2="68" stroke="#111" stroke-width="0.9"/>
+  <circle cx="64" cy="45" r="9" fill="#fff" stroke="#1B365D" stroke-width="1"/>
+  <text x="64" y="47.5" text-anchor="middle" font-size="7" font-weight="bold" fill="#1B365D">M</text>
+  <rect x="61.5" y="34" width="5" height="2.2" fill="#333"/>
+  <rect x="61.5" y="53.8" width="5" height="2.2" fill="#333"/>
+  <text x="77" y="40" font-size="6" fill="#C0392B">+</text>
+  <text x="76" y="47" font-size="6.2" fill="#C0392B">E<tspan dy="1.2" font-size="72%">a</tspan></text>
+  <text x="77" y="54" font-size="6.5" fill="#C0392B">-</text>
+  <line x1="20" y1="22" x2="29" y2="22" stroke="#C0392B" stroke-width="1" marker-end="url(#arR)"/>
+  <text x="24" y="17" font-size="5.8" fill="#C0392B">I<tspan dy="1.2" font-size="72%">a</tspan></text>
+  <text x="11" y="25" font-size="6.5" fill="#1B365D">+</text>
+  <text x="11" y="47" font-size="7" font-weight="bold" fill="#1B365D">U</text>
+  <text x="11.5" y="69" font-size="7" fill="#1B365D">-</text>
+  <!-- Field winding -->
+  <line x1="16" y1="80" x2="105" y2="80" stroke="#111" stroke-width="0.8"/>
+  <line x1="16" y1="108" x2="105" y2="108" stroke="#111" stroke-width="0.8"/>
+  <line x1="105" y1="80" x2="105" y2="86" stroke="#111" stroke-width="0.8"/>
+  <path d="M105,86 Q109,88 105,90 Q109,92 105,94 Q109,96 105,98 Q109,100 105,102" fill="none" stroke="#1B365D" stroke-width="0.9"/>
+  <line x1="105" y1="102" x2="105" y2="108" stroke="#111" stroke-width="0.8"/>
+  <line x1="22" y1="80" x2="32" y2="80" stroke="#1B365D" stroke-width="0.9" marker-end="url(#arB)"/>
+  <text x="27" y="88" font-size="5.8" fill="#1B365D">I<tspan dy="1.2" font-size="72%">f</tspan></text>
+  <text x="11" y="83" font-size="6">+</text>
+  <text x="8" y="96" font-size="6">U<tspan dy="1.2" font-size="72%">f</tspan></text>
+  <text x="11.5" y="109" font-size="6.5">-</text>
+  <text x="64" y="96" text-anchor="middle" font-size="5.6" fill="#555">励磁绕组</text>
+  <text x="58" y="114.5" text-anchor="middle" font-size="5.3" fill="#1B365D">U=E<tspan dy="1.1" font-size="72%">a</tspan><tspan dy="-1.1">+I</tspan><tspan dy="1.1" font-size="72%">a</tspan><tspan dy="-1.1">R</tspan><tspan dy="1.1" font-size="72%">a</tspan><tspan dy="-1.1"> (电动正)</tspan></text>
+
+  <!-- Panel B: Speed Control Characteristics -->
+  <rect x="119" y="1" width="118" height="116" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="178" y="9" text-anchor="middle" font-size="6.3" font-weight="bold" fill="#1B365D">机械特性(串阻/降压/弱磁)</text>
+  <line x1="133" y1="102" x2="230" y2="102" stroke="#222" stroke-width="0.8" marker-end="url(#arK)"/>
+  <line x1="133" y1="105" x2="133" y2="15" stroke="#222" stroke-width="0.8" marker-end="url(#arK)"/>
+  <text x="229" y="110" text-anchor="end" font-size="6">T</text>
+  <text x="129" y="20" text-anchor="end" font-size="6">n</text>
+  <line x1="186" y1="102" x2="186" y2="22" stroke="#666" stroke-width="0.6" stroke-dasharray="2,1.5"/>
+  <text x="186" y="110" text-anchor="middle" font-size="5.6">T<tspan dy="1.2" font-size="72%">N</tspan></text>
+  <line x1="133" y1="26" x2="220" y2="52" stroke="#8E44AD" stroke-width="1"/>
+  <text x="190" y="33" font-size="5.4" fill="#8E44AD">弱磁Φ&lt;Φ<tspan dy="1.1" font-size="72%">N</tspan></text>
+  <text x="130" y="29" text-anchor="end" font-size="5.2" fill="#8E44AD">n<tspan dy="1.1" font-size="72%">0</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="133" y1="44" x2="222" y2="57" stroke="#1B365D" stroke-width="1.2"/>
+  <text x="190" y="49.5" font-size="5.4" font-weight="bold" fill="#1B365D">固有(U<tspan dy="1.1" font-size="72%">N</tspan><tspan dy="-1.1">,Φ</tspan><tspan dy="1.1" font-size="72%">N</tspan><tspan dy="-1.1">)</tspan></text>
+  <text x="130" y="46" text-anchor="end" font-size="5.2" fill="#1B365D">n<tspan dy="1.1" font-size="72%">0</tspan></text>
+  <line x1="133" y1="44" x2="206" y2="96" stroke="#D35400" stroke-width="1"/>
+  <text x="167" y="83" font-size="5.4" fill="#D35400">串R<tspan dy="1.1" font-size="72%">c</tspan></text>
+  <line x1="133" y1="70" x2="220" y2="83" stroke="#0F766E" stroke-width="1"/>
+  <text x="190" y="75" font-size="5.4" fill="#0F766E">降压U&lt;U<tspan dy="1.1" font-size="72%">N</tspan></text>
+  <text x="130" y="72" text-anchor="end" font-size="5.2" fill="#0F766E">n<tspan dy="1.1" font-size="72%">0</tspan><tspan dy="-1.1">''</tspan></text>
+
+  <!-- Panel C: 4-Quadrant Braking -->
+  <rect x="241" y="1" width="118" height="116" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="300" y="9" text-anchor="middle" font-size="6.3" font-weight="bold" fill="#1B365D">四种运行与三种制动</text>
+  <line x1="246" y1="60" x2="354" y2="60" stroke="#222" stroke-width="0.8" marker-end="url(#arK)"/>
+  <line x1="300" y1="114" x2="300" y2="14" stroke="#222" stroke-width="0.8" marker-end="url(#arK)"/>
+  <text x="353" y="56" text-anchor="end" font-size="6">T</text>
+  <text x="304" y="19" font-size="6">n</text>
+  <line x1="252" y1="22" x2="348" y2="54" stroke="#1B365D" stroke-width="1.1"/>
+  <text x="296" y="34" text-anchor="end" font-size="5.2" fill="#1B365D">n<tspan dy="1.1" font-size="72%">0</tspan></text>
+  <text x="264" y="23" font-size="5.4" fill="#C0392B">回馈(II)</text>
+  <text x="328" y="42" font-size="5.4" fill="#1B365D">电动(I)</text>
+  <line x1="255" y1="30" x2="345" y2="90" stroke="#0F766E" stroke-width="1"/>
+  <text x="263" y="47" font-size="5.4" fill="#0F766E">能耗</text>
+  <line x1="252" y1="74" x2="314" y2="112" stroke="#D35400" stroke-width="0.9" stroke-dasharray="2.5,1.2"/>
+  <line x1="254" y1="34" x2="292" y2="84" stroke="#C0392B" stroke-width="1"/>
+  <text x="258" y="71" font-size="5.3" fill="#C0392B">反接</text>
+  <text x="323" y="99" font-size="5.2" fill="#D35400">倒拉反转(IV)</text>
+  <line x1="300" y1="38" x2="344" y2="105" stroke="#D35400" stroke-width="1"/>
+  <line x1="330" y1="16" x2="330" y2="112" stroke="#999" stroke-width="0.6" stroke-dasharray="2,1.5"/>
+  <text x="332" y="110" font-size="5.2" fill="#555">T<tspan dy="1.1" font-size="72%">L</tspan></text>
+</svg>
+
+
+    <div class="box qa">
+      <b>【直流高频抄写小题全集 (001-020, 061, 072, 2-10)】</b><br>
+      <b>001.可逆性与发/电动同存：</b>直流电机结构可逆，关键在输入功率性质。发电输出电功率同时，载流导体依<span class="m">F=Bli</span>生反转矩平衡原动机；电动输出机械功率同时，导体切割磁感线依<span class="m">e=Blv</span>生反电动势平衡外压。<br>
+      <b>002.反电势与异步转子对比：</b>他励DCM <span class="m">E<sub>a</sub>=K<sub>e</sub>Φn</span>，故<span class="m">n↑⇒E<sub>a</sub>↑</span>；异步机 <span class="m">E<sub>rf</sub>=sE<sub>r</sub></span>，<span class="m">n↑⇒s↓⇒E<sub>rf</sub>↓</span>。<br>
+      <b>003.换向器作用：</b>发电机中将元件内交变电势整流为电刷间直流电压；电动机中将外部直流电流逆变为元件内交变电流，使各主极下元件电流方向固定不变，建立恒向电磁转矩。<br>
+      <b>004.为何主磁通只在电枢感生电势：</b>感生电势正比于<span class="m">ΔΦ</span>。电枢旋转切割主磁通<span class="m">ΔΦ≠0</span>有<span class="m">E<sub>a</sub></span>；励磁绕组与主极相对静止<span class="m">ΔΦ=0</span>，故无感生电势。<br>
+      <b>006.去磁效应与特性上翘：</b>电枢反应使磁场扭曲、物理中性线偏离几何中性线；极尖b,d处<span class="m">B↑</span>、a,c处<span class="m">B↓</span>，因铁心磁饱和使增量小于减量，每极总磁通随<span class="m">I<sub>a</sub>↑</span>而减小(去磁效应)。负载重时<span class="m">Φ↓</span>造成特性上翘(<span class="m">dT/dn&gt;0</span>)，破坏系统稳定条件(<span class="m">T=T<sub>L</sub></span>且<span class="m">dT/dn&lt;dT<sub>L</sub>/dn</span>)。<br>
+      <b>007.起动电流与调压稳态电流：</b>起动电流 <span class="m">I<sub>st</sub>=U/R<sub>a</sub></span> 决定于 <span class="m">U, R<sub>a</sub></span>(须起动前先加励磁并限流)；稳态 <span class="m">I<sub>a</sub>=T<sub>L</sub>/(K<sub>T</sub>Φ)</span> 仅由负载转矩决定。调压调速时 <span class="m">Φ</span> 不变、若 <span class="m">T<sub>L</sub></span> 不变，则稳态 <span class="m">I<sub>a</sub></span> 不变。<br>
+      <b>008/009.转矩增大转速反降：</b><span class="m">T<sub>em</sub>=K<sub>T</sub>ΦI<sub>a</sub></span> 正比于磁通与电枢电流；<span class="m">T<sub>em</sub>↑⇒I<sub>a</sub>↑⇒I<sub>a</sub>R<sub>a</sub></span>压降增大，<span class="m">n=(U-I<sub>a</sub>R<sub>a</sub>)/C<sub>e</sub></span> 故转速下降。<br>
+      <b>010.运行中励磁突然断线：</b>磁通骤降仅剩微弱剩磁，<span class="m">E<sub>a</sub>=K<sub>e</sub>Φn</span> 剧降使 <span class="m">I<sub>a</sub>=(U-E<sub>a</sub>)/R<sub>a</sub></span> 猛增至极大。① <b>轻载</b>：若 <span class="m">I<sub>a</sub></span> 增比大于 <span class="m">Φ</span> 降比则 <span class="m">T<sub>em</sub>&gt;T<sub>L</sub></span> 加速，直至极高转速建立新平衡→<b>过流飞车</b>损坏转子；② <b>重载</b>：剩磁太弱使 <span class="m">T<sub>max</sub>&lt;T<sub>L</sub></span> 电机减速至停转→<b>过流堵转</b>烧毁电枢。<br>
+      <b>011.改变转向：</b>改变电枢电压(电流)极性 <b>或</b> 改变励磁电流(磁场)方向（二者不能同时反！）。<br>
+      <b>012.串电阻能否减小稳态电枢电流：</b>不可行！平衡时 <span class="m">T=T<sub>L</sub>⇒I<sub>a</sub>=T<sub>L</sub>/(K<sub>T</sub>Φ)</span>，若 <span class="m">T<sub>L</sub>, Φ</span> 不变则稳态 <span class="m">I<sub>a</sub></span> 不变，串阻只使 <span class="m">n</span> 和 <span class="m">E<sub>a</sub></span> 下降。<br>
+      <b>014/072.不增磁降速原因：</b>串阻/降压适于基速以下恒转矩；弱磁适于基速以上恒功率。因磁路饱和及励磁绕组散热限制，<span class="m">Φ</span> 不能大于额定 <span class="m">Φ<sub>N</sub></span>，故不增磁降速。<br>
+      <b>015.负载突减变化：</b><span class="m">T<sub>L</sub>↓⇒n↑⇒E<sub>a</sub>↑⇒I<sub>a</sub>↓⇒T<sub>em</sub>↓, P<sub>1</sub>=UI<sub>a</sub>↓, P<sub>em</sub>↓</span>。<br>
+      <b>016.机电常数条件：</b><span class="m">T<sub>m</sub>=GD²R<sub>a</sub>/(375C<sub>e</sub>C<sub>T</sub>)</span>，仅在电枢总电阻 <span class="m">R<sub>∑</sub></span> 与磁通 <span class="m">Φ</span> 均不变时为常数。<br>
+      <b>017.不可仅凭I<sub>a</sub>/n方向判运行状态：</b>当位能负载反接制动、转速过零并被重物强迫反转时，若此时实际转矩大于位能转矩等过渡阶段或反接倒拉瞬间，<span class="m">n</span> 与 <span class="m">T</span> 可能异号（关键看 <span class="m">n</span> 与 <span class="m">T</span> 方向：同向电动，反向制动！）。<br>
+      <b>018.转速特性平行≠硬度相同：</b>硬度 <span class="m">β=|ΔT/Δn|</span> 是机械特性斜率倒数。当 <span class="m">I<sub>f</sub></span> 不同(<span class="m">Φ</span> 不同)时，<span class="m">n-I<sub>a</sub></span> 斜率 <span class="m">R<sub>a</sub>/(K<sub>e</sub>Φ)</span> 若配不同 <span class="m">R</span> 可平行，但机械特性斜率 <span class="m">R<sub>a</sub>/(K<sub>e</sub>K<sub>T</sub>Φ²)</span> 因分母含 <span class="m">Φ²</span> 仍不同！<br>
+      <b>020.反电势幅值极性：</b><span class="m">E<sub>a</sub>=(pN/60a)Φn</span>，幅值由磁通、转速、导体总数决定，极性由转向和主磁极方向决定。<br>
+      <b>061.四方程推导与惯例符号：</b>由 <span class="m">E<sub>a</sub>, T<sub>em</sub>, U=E<sub>a</sub>+I<sub>a</sub>R<sub>a</sub></span> 消去 <span class="m">I<sub>a</sub>, E<sub>a</sub></span> 得转速/机械特性与功率链 <span class="m">P<sub>1</sub>=P<sub>cu</sub>+P<sub>0</sub>+P<sub>2</sub>, T=T<sub>em</sub>-T<sub>0</sub></span>；电动机惯例中 <span class="m">T</span> 与 <span class="m">T<sub>L</sub></span> 同号表示实际方向相反，<span class="m">T</span> 与 <span class="m">Ω</span> 同号为拖动、异号为制动。<br>
+      <b>作业2-10(电枢与元件中哪些量不变/交变)：</b>方向<b>不变</b>：(1)电枢端电压 (2)总电枢电流 (3)外加电刷处电势 (6)电磁转矩；方向<b>交变</b>：(4)元件中电流 (5)元件中感应电势 (7)单个元件电磁力方向（相对元件自身）。
+    </div>
+
+    <!-- ==================== ZONE 2: TRANSFORMER ==================== -->
+    <div class="sec-hd tx">Ch4 变压器原理 (★学长点名必考负载相量图★)</div>
+
+    <div class="box tx-bg">
+      <b>变比、T型方程组、实验与标幺制</b><br>
+      • 变比：<span class="m">k<sub>e</sub>=N<sub>1</sub>/N<sub>2</sub>=E<sub>1</sub>/E<sub>2</sub>≈U<sub>1N</sub>/U<sub>2N</sub></span>；<span class="m">U<sub>2</sub>'=k<sub>e</sub>U<sub>2</sub>, I<sub>2</sub>'=I<sub>2</sub>/k<sub>e</sub>, Z<sub>2</sub>'=k<sub>e</sub>²Z<sub>2</sub></span>（<b>正比变压/反比变流/平方变阻</b>）。<br>
+      • 额定：<span class="m">S<sub>N</sub>=U<sub>1N</sub>I<sub>1N</sub>=U<sub>2N</sub>I<sub>2N</sub></span>（单相）；<span class="m">S<sub>N</sub>=√3U<sub>1N</sub>I<sub>1N</sub>=√3U<sub>2N</sub>I<sub>2N</sub></span>（三相线值）；<span class="m">U̇<sub>1</sub>≈-Ė<sub>1</sub>=j4.44fN<sub>1</sub>Φ̇<sub>m</sub></span>（负载下主磁通近似不变）。<br>
+      • 空载电流：<span class="m">İ<sub>0</sub>=İ<sub>0a</sub>+İ<sub>0r</sub></span> (<span class="m">I<sub>0r</sub>≫I<sub>0a</sub></span>)，<span class="m">I<sub>0a</sub></span>(有功,铁耗)、<span class="m">I<sub>0r</sub></span>(无功,励磁)；正弦等效三依据：<b>①有效值相等 ②基波同频同相 ③有功功率(铁耗)相等</b>。<br>
+      • <b>T型等值电路 6 个基本方程</b>：<span class="m">U̇<sub>1</sub>=-Ė<sub>1</sub>+İ<sub>1</sub>(R<sub>1</sub>+jX<sub>1</sub>)</span>；<span class="m">Ė<sub>1</sub>=-İ<sub>0</sub>(R<sub>m</sub>+jX<sub>m</sub>)</span>；<span class="m">İ<sub>1</sub>+İ<sub>2</sub>'=İ<sub>0</sub></span>；<span class="m">U̇<sub>2</sub>'=Ė<sub>2</sub>'-İ<sub>2</sub>'(R<sub>2</sub>'+jX<sub>2</sub>')</span>；<span class="m">Ė<sub>1</sub>=Ė<sub>2</sub>'</span>；<span class="m">U̇<sub>2</sub>'=İ<sub>2</sub>'Z<sub>L</sub>'</span>。<br>
+      • <b>短路/空载实验</b>：<span class="m">Z<sub>k</sub>=U<sub>k</sub>/I<sub>1k</sub></span>，<span class="m">R<sub>k</sub>=P<sub>k</sub>/I<sub>1k</sub>²</span>，<span class="m">X<sub>k</sub>=√(Z<sub>k</sub>²-R<sub>k</sub>²)</span>，<span class="m">u<sub>k</sub>%=(U<sub>k</sub>/U<sub>1N</sub>)×100%</span>；75°C换算：<span class="m">R<sub>k75</sub>=R<sub>kθ</sub>(T<sub>0</sub>+75)/(T<sub>0</sub>+θ)</span>（铜 <span class="m">T<sub>0</sub>=234.5</span>，铝 <span class="m">228</span>）。效率 <span class="m">η=P<sub>2</sub>/(P<sub>2</sub>+P<sub>0</sub>+β²P<sub>kN</sub>)</span>，<span class="m">VR=(U<sub>20</sub>-U<sub>2</sub>)/U<sub>2N</sub>×100%</span>。<br>
+      • <b>标幺制</b>：单相 <span class="m">I<sub>b</sub>=S<sub>b</sub>/V<sub>b</sub>, Z<sub>b</sub>=V<sub>b</sub>/I<sub>b</sub>=V<sub>b</sub>²/S<sub>b</sub></span>；跨变比区 <span class="m">V<sub>b2</sub>=V<sub>b1</sub>/k<sub>e</sub>, S<sub>b2</sub>=S<sub>b1</sub></span>；三相 <span class="m">S<sub>b,1φ</sub>=S<sub>b,3φ</sub>/3</span>，Y/Δ 统一线值公式：<span class="m">Z<sub>b</sub>=V<sub>L,b</sub>²/S<sub>3φ,b</sub></span>（若Δ按相则 <span class="m">3V<sub>ph</sub>²/S<sub>3φ</sub></span>，相同！）。
+    </div>
+
+    <div class="box warn">
+      <b>★学长特别预警：变压器负载相量图作图 6 步口诀（必看阻性变化！）</b><br>
+      1. 画 <span class="m">Φ̇<sub>m</sub></span> 水平向右；<span class="m">Ė<sub>1</sub>=Ė<sub>2</sub>'</span> 滞后 <span class="m">Φ̇<sub>m</sub></span> 90°向下，作 <span class="m">-Ė<sub>1</sub></span> 向上。<br>
+      2. 画 <span class="m">İ<sub>0</sub></span> 略超前 <span class="m">Φ̇<sub>m</sub></span> 一小铁耗角。<br>
+      3. 定 <span class="m">İ<sub>2</sub>'</span> 方向（<b>关键！</b>）：感性滞后 <span class="m">U̇<sub>2</sub>'</span> 角 <span class="m">φ<sub>2</sub></span>；<b>★纯阻性则 <span class="m">İ<sub>2</sub>'</span> 与 <span class="m">U̇<sub>2</sub>'</span> 严格同向(<span class="m">φ<sub>2</sub>=0</span>)，必使 <span class="m">İ<sub>2</sub>'R<sub>2</sub>'</span> 顺 <span class="m">U̇<sub>2</sub>'</span> 延长、<span class="m">jİ<sub>2</sub>'X<sub>2</sub>'</span> 垂直转向右侧与 <span class="m">Ė<sub>2</sub>'</span> 闭合(<span class="m">U̇<sub>2</sub>'</span> 略滞后 <span class="m">Ė<sub>2</sub>'</span> 一小角且 <span class="m">U<sub>2</sub>'&lt;E<sub>2</sub>'</span>)</b>；容性则 <span class="m">İ<sub>2</sub>'</span> 超前 <span class="m">U̇<sub>2</sub>'</span>（端电压可升至 <span class="m">U<sub>2</sub>'&gt;E<sub>2</sub>'</span>）。<br>
+      4. 由 <span class="m">Ė<sub>2</sub>'=U̇<sub>2</sub>'+İ<sub>2</sub>'(R<sub>2</sub>'+jX<sub>2</sub>')</span> 或反向 <span class="m">U̇<sub>2</sub>'=Ė<sub>2</sub>'-İ<sub>2</sub>'R<sub>2</sub>'-jİ<sub>2</sub>'X<sub>2</sub>'</span> 连出 <span class="m">U̇<sub>2</sub>'</span>。<br>
+      5. 作 <span class="m">-İ<sub>2</sub>'</span>，按平行四边形与 <span class="m">İ<sub>0</sub></span> 合成 <span class="m">İ<sub>1</sub>=İ<sub>0</sub>+(-İ<sub>2</sub>')</span>。<br>
+      6. 由 <span class="m">U̇<sub>1</sub>=-Ė<sub>1</sub>+İ<sub>1</sub>R<sub>1</sub>+jİ<sub>1</sub>X<sub>1</sub></span>（<span class="m">İ<sub>1</sub>R<sub>1</sub>∥İ<sub>1</sub></span>，<span class="m">jİ<sub>1</sub>X<sub>1</sub></span> 超前 <span class="m">İ<sub>1</sub></span> 90°）连出 <span class="m">U̇<sub>1</sub></span>。<br>
+      
+<svg viewBox="0 0 360 198" width="100%" class="diag" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="tK" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#111"/></marker>
+    <marker id="tB" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#1B4F72"/></marker>
+    <marker id="tR" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#B03A2E"/></marker>
+    <marker id="tG" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#0E6251"/></marker>
+    <marker id="tP" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#7D3C98"/></marker>
+  </defs>
+  <!-- Top: Transformer T Equivalent Circuit -->
+  <rect x="1" y="1" width="358" height="46" rx="2" fill="#f0fdfa" stroke="#0F5257" stroke-width="0.8"/>
+  <text x="180" y="9" text-anchor="middle" font-size="6.4" font-weight="bold" fill="#0F5257">变压器T型等值电路(折算到一次侧)</text>
+  <line x1="24" y1="22" x2="48" y2="22" stroke="#111" stroke-width="0.9"/>
+  <circle cx="22" cy="22" r="1.5" fill="#fff" stroke="#111" stroke-width="0.8"/>
+  <circle cx="22" cy="42" r="1.5" fill="#fff" stroke="#111" stroke-width="0.8"/>
+  <text x="15" y="24" font-size="5.6">+</text>
+  <text x="13" y="34" text-anchor="end" font-size="6.2" font-weight="bold">U̇<tspan dy="1.2" font-size="72%">1</tspan></text>
+  <text x="15.5" y="43" font-size="5.8">-</text>
+  <line x1="27" y1="22" x2="37" y2="22" stroke="#B03A2E" stroke-width="0.9" marker-end="url(#tR)"/>
+  <text x="32" y="18" text-anchor="middle" font-size="5.6" fill="#B03A2E">İ<tspan dy="1.1" font-size="72%">1</tspan></text>
+  <rect x="48" y="19" width="14" height="6" fill="#fff" stroke="#111" stroke-width="0.8"/>
+  <text x="55" y="16.5" text-anchor="middle" font-size="5.4">R<tspan dy="1.1" font-size="72%">1</tspan></text>
+  <line x1="62" y1="22" x2="72" y2="22" stroke="#111" stroke-width="0.9"/>
+  <path d="M72,22 Q75,18 78,22 Q81,18 84,22 Q87,18 90,22 Q93,18 96,22" fill="none" stroke="#111" stroke-width="0.9"/>
+  <text x="84" y="16.5" text-anchor="middle" font-size="5.4">jX<tspan dy="1.1" font-size="72%">1</tspan></text>
+  <line x1="96" y1="22" x2="214" y2="22" stroke="#111" stroke-width="0.9"/>
+  <!-- Shunt Rm + jXm -->
+  <line x1="145" y1="22" x2="145" y2="26" stroke="#111" stroke-width="0.8"/>
+  <line x1="145" y1="24" x2="145" y2="28" stroke="#0E6251" stroke-width="0.8" marker-end="url(#tG)"/>
+  <text x="152" y="29" font-size="5.2" fill="#0E6251">İ<tspan dy="1.1" font-size="72%">0</tspan></text>
+  <line x1="128" y1="27" x2="162" y2="27" stroke="#111" stroke-width="0.7"/>
+  <line x1="128" y1="27" x2="128" y2="30" stroke="#111" stroke-width="0.7"/>
+  <rect x="124.5" y="30" width="7" height="9" fill="#fff" stroke="#111" stroke-width="0.7"/>
+  <text x="120" y="36" text-anchor="end" font-size="5.1">R<tspan dy="1.1" font-size="72%">m</tspan></text>
+  <line x1="128" y1="39" x2="128" y2="41" stroke="#111" stroke-width="0.7"/>
+  <line x1="162" y1="27" x2="162" y2="30" stroke="#111" stroke-width="0.7"/>
+  <path d="M162,30 Q165,31.5 162,33 Q165,34.5 162,36 Q165,37.5 162,39" fill="none" stroke="#111" stroke-width="0.7"/>
+  <text x="167" y="36" font-size="5.1">jX<tspan dy="1.1" font-size="72%">m</tspan></text>
+  <line x1="162" y1="39" x2="162" y2="41" stroke="#111" stroke-width="0.7"/>
+  <line x1="128" y1="41" x2="162" y2="41" stroke="#111" stroke-width="0.7"/>
+  <line x1="145" y1="41" x2="145" y2="42" stroke="#111" stroke-width="0.8"/>
+  <text x="184" y="35" font-size="5.3" fill="#1B4F72">Ė<tspan dy="1.1" font-size="72%">1</tspan><tspan dy="-1.1">=Ė</tspan><tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <!-- R2', jX2' -->
+  <path d="M214,22 Q217,18 220,22 Q223,18 226,22 Q229,18 232,22 Q235,18 238,22" fill="none" stroke="#111" stroke-width="0.9"/>
+  <text x="226" y="16.5" text-anchor="middle" font-size="5.4">jX<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="238" y1="22" x2="248" y2="22" stroke="#111" stroke-width="0.9"/>
+  <rect x="248" y="19" width="14" height="6" fill="#fff" stroke="#111" stroke-width="0.8"/>
+  <text x="255" y="16.5" text-anchor="middle" font-size="5.4">R<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="262" y1="22" x2="322" y2="22" stroke="#111" stroke-width="0.9"/>
+  <line x1="274" y1="22" x2="285" y2="22" stroke="#7D3C98" stroke-width="0.9" marker-end="url(#tP)"/>
+  <text x="280" y="17.5" text-anchor="middle" font-size="5.6" fill="#7D3C98">-İ<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="301" y1="22" x2="293" y2="22" stroke="#B03A2E" stroke-width="0.9" marker-end="url(#tR)"/>
+  <text x="298" y="17.5" text-anchor="middle" font-size="5.6" fill="#B03A2E">İ<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <rect x="317" y="27" width="10" height="10" fill="#fff" stroke="#111" stroke-width="0.8"/>
+  <line x1="322" y1="22" x2="322" y2="27" stroke="#111" stroke-width="0.9"/>
+  <line x1="322" y1="37" x2="322" y2="42" stroke="#111" stroke-width="0.9"/>
+  <text x="330" y="34" font-size="5.4">Z<tspan dy="1.1" font-size="72%">L</tspan><tspan dy="-1.1">'</tspan></text>
+  <text x="311" y="29" font-size="5.3">+</text>
+  <text x="307" y="34.5" text-anchor="end" font-size="5.8" font-weight="bold">U̇<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <text x="311.5" y="40.5" font-size="5.3">-</text>
+  <line x1="24" y1="42" x2="322" y2="42" stroke="#111" stroke-width="0.9"/>
+
+  <!-- Panel (a): Inductive Load -->
+  <rect x="1" y="50" width="118" height="147" rx="2" fill="#fff" stroke="#0F5257" stroke-width="0.8"/>
+  <text x="60" y="59" text-anchor="middle" font-size="6.1" font-weight="bold" fill="#0F5257">(a) 感性负载(İ<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'滞后U̇</tspan><tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">')</tspan></text>
+  <line x1="52" y1="125" x2="105" y2="125" stroke="#111" stroke-width="1" marker-end="url(#tK)"/>
+  <text x="106" y="128" font-size="5.5">Φ̇<tspan dy="1.1" font-size="72%">m</tspan></text>
+  <line x1="52" y1="125" x2="80" y2="119" stroke="#0E6251" stroke-width="0.9" marker-end="url(#tG)"/>
+  <text x="82" y="121" font-size="5.3" fill="#0E6251">İ<tspan dy="1.1" font-size="72%">0</tspan></text>
+  <line x1="52" y1="125" x2="52" y2="175" stroke="#1B4F72" stroke-width="1.1" marker-end="url(#tB)"/>
+  <text x="55" y="179" font-size="5.3" fill="#1B4F72">Ė<tspan dy="1.1" font-size="72%">1</tspan><tspan dy="-1.1">=Ė</tspan><tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="52" y1="125" x2="52" y2="75" stroke="#1B4F72" stroke-width="1" stroke-dasharray="2,1" marker-end="url(#tB)"/>
+  <text x="49" y="76" text-anchor="end" font-size="5.3" fill="#1B4F72">-Ė<tspan dy="1.1" font-size="72%">1</tspan></text>
+  <line x1="52" y1="125" x2="33" y2="167" stroke="#7D3C98" stroke-width="1.1" marker-end="url(#tP)"/>
+  <text x="29" y="169" text-anchor="end" font-size="5.5" fill="#7D3C98">İ<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="52" y1="125" x2="71" y2="83" stroke="#7D3C98" stroke-width="0.9" stroke-dasharray="2,1" marker-end="url(#tP)"/>
+  <text x="72" y="82" font-size="5.3" fill="#7D3C98">-İ<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="71" y1="83" x2="99" y2="77" stroke="#999" stroke-width="0.6" stroke-dasharray="1.5,1"/>
+  <line x1="80" y1="119" x2="99" y2="77" stroke="#999" stroke-width="0.6" stroke-dasharray="1.5,1"/>
+  <line x1="52" y1="125" x2="99" y2="77" stroke="#B03A2E" stroke-width="1.2" marker-end="url(#tR)"/>
+  <text x="101" y="77" font-size="5.8" font-weight="bold" fill="#B03A2E">İ<tspan dy="1.1" font-size="72%">1</tspan></text>
+  <line x1="52" y1="175" x2="56" y2="167" stroke="#D35400" stroke-width="0.9"/>
+  <line x1="56" y1="167" x2="45" y2="162" stroke="#D35400" stroke-width="0.9"/>
+  <line x1="52" y1="125" x2="45" y2="162" stroke="#0E6251" stroke-width="1.2" marker-end="url(#tG)"/>
+  <text x="41" y="161" text-anchor="end" font-size="5.8" font-weight="bold" fill="#0E6251">U̇<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <text x="58" y="171" font-size="4.7" fill="#D35400">İ<tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'Z</tspan><tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'</tspan></text>
+  <line x1="52" y1="75" x2="57" y2="70" stroke="#B03A2E" stroke-width="0.9"/>
+  <line x1="57" y1="70" x2="47" y2="62" stroke="#B03A2E" stroke-width="0.9"/>
+  <line x1="52" y1="125" x2="47" y2="62" stroke="#B03A2E" stroke-width="1.2" marker-end="url(#tR)"/>
+  <text x="44" y="66" text-anchor="end" font-size="5.8" font-weight="bold" fill="#B03A2E">U̇<tspan dy="1.1" font-size="72%">1</tspan></text>
+  <text x="60" y="69" font-size="4.7" fill="#B03A2E">İ<tspan dy="1" font-size="72%">1</tspan><tspan dy="-1">Z</tspan><tspan dy="1" font-size="72%">1</tspan></text>
+  <text x="41" y="149" font-size="4.9" fill="#7D3C98">φ<tspan dy="1" font-size="72%">2</tspan></text>
+  <text x="60" y="192" text-anchor="middle" font-size="5" fill="#333">U<tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'&lt;E</tspan><tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">' | Ė</tspan><tspan dy="1" font-size="72%">1</tspan><tspan dy="-1">-İ</tspan><tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'Z</tspan><tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'=U̇</tspan><tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'</tspan></text>
+
+  <!-- Panel (b): Pure Resistive Load -->
+  <rect x="121" y="50" width="118" height="147" rx="2" fill="#FFFDF5" stroke="#C0392B" stroke-width="1.2"/>
+  <text x="180" y="59" text-anchor="middle" font-size="6.1" font-weight="bold" fill="#C0392B">(b)★纯阻负载(İ<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'∥U̇</tspan><tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">')</tspan></text>
+  <line x1="172" y1="125" x2="225" y2="125" stroke="#111" stroke-width="1" marker-end="url(#tK)"/>
+  <text x="226" y="128" font-size="5.5">Φ̇<tspan dy="1.1" font-size="72%">m</tspan></text>
+  <line x1="172" y1="125" x2="200" y2="119" stroke="#0E6251" stroke-width="0.9" marker-end="url(#tG)"/>
+  <text x="202" y="121" font-size="5.3" fill="#0E6251">İ<tspan dy="1.1" font-size="72%">0</tspan></text>
+  <line x1="172" y1="125" x2="172" y2="173" stroke="#1B4F72" stroke-width="1.1" marker-end="url(#tB)"/>
+  <text x="175" y="174" font-size="5.2" fill="#1B4F72">Ė<tspan dy="1.1" font-size="72%">1</tspan><tspan dy="-1.1">=Ė</tspan><tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="172" y1="125" x2="172" y2="75" stroke="#1B4F72" stroke-width="1" stroke-dasharray="2,1" marker-end="url(#tB)"/>
+  <text x="169" y="76" text-anchor="end" font-size="5.3" fill="#1B4F72">-Ė<tspan dy="1.1" font-size="72%">1</tspan></text>
+  <!-- U2'=(164,163), +I2'R2' -> (162,171), +jI2'X2' -> (172,173) -->
+  <line x1="172" y1="125" x2="164" y2="163" stroke="#0E6251" stroke-width="1.3" marker-end="url(#tG)"/>
+  <line x1="172" y1="125" x2="166.5" y2="152" stroke="#7D3C98" stroke-width="1.2" stroke-dasharray="1.5,1" marker-end="url(#tP)"/>
+  <text x="160" y="149" text-anchor="end" font-size="5.5" font-weight="bold" fill="#7D3C98">İ<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <text x="160" y="164" text-anchor="end" font-size="5.8" font-weight="bold" fill="#0E6251">U̇<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="164" y1="163" x2="162" y2="171" stroke="#D35400" stroke-width="0.9"/>
+  <line x1="162" y1="171" x2="172" y2="173" stroke="#D35400" stroke-width="0.9"/>
+  <rect x="162" y="168.5" width="2.4" height="2.4" fill="none" stroke="#D35400" stroke-width="0.5"/>
+  <text x="159" y="176" text-anchor="end" font-size="4.6" fill="#D35400">İ<tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'R</tspan><tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'</tspan></text>
+  <text x="171" y="182" text-anchor="middle" font-size="4.6" fill="#D35400">jİ<tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'X</tspan><tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'</tspan></text>
+  <line x1="172" y1="125" x2="180" y2="87" stroke="#7D3C98" stroke-width="0.9" stroke-dasharray="2,1" marker-end="url(#tP)"/>
+  <text x="180" y="84" font-size="5.3" fill="#7D3C98">-İ<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="180" y1="87" x2="208" y2="81" stroke="#999" stroke-width="0.6" stroke-dasharray="1.5,1"/>
+  <line x1="200" y1="119" x2="208" y2="81" stroke="#999" stroke-width="0.6" stroke-dasharray="1.5,1"/>
+  <line x1="172" y1="125" x2="208" y2="81" stroke="#B03A2E" stroke-width="1.2" marker-end="url(#tR)"/>
+  <text x="210" y="81" font-size="5.8" font-weight="bold" fill="#B03A2E">İ<tspan dy="1.1" font-size="72%">1</tspan></text>
+  <line x1="172" y1="75" x2="177" y2="69" stroke="#B03A2E" stroke-width="0.9"/>
+  <line x1="177" y1="69" x2="167.5" y2="62" stroke="#B03A2E" stroke-width="0.9"/>
+  <line x1="172" y1="125" x2="167.5" y2="62" stroke="#B03A2E" stroke-width="1.2" marker-end="url(#tR)"/>
+  <text x="164" y="66" text-anchor="end" font-size="5.8" font-weight="bold" fill="#B03A2E">U̇<tspan dy="1.1" font-size="72%">1</tspan></text>
+  <text x="180" y="192" text-anchor="middle" font-size="4.85" font-weight="bold" fill="#C0392B">φ<tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">=0 | İ</tspan><tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'R</tspan><tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'∥U̇</tspan><tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">', jİ</tspan><tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'X</tspan><tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'⊥U̇</tspan><tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'</tspan></text>
+
+  <!-- Panel (c): Capacitive Load -->
+  <rect x="241" y="50" width="118" height="147" rx="2" fill="#fff" stroke="#0F5257" stroke-width="0.8"/>
+  <text x="300" y="59" text-anchor="middle" font-size="6.1" font-weight="bold" fill="#0F5257">(c) 容性负载(İ<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'超前U̇</tspan><tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">')</tspan></text>
+  <line x1="292" y1="125" x2="345" y2="125" stroke="#111" stroke-width="1" marker-end="url(#tK)"/>
+  <text x="346" y="128" font-size="5.5">Φ̇<tspan dy="1.1" font-size="72%">m</tspan></text>
+  <line x1="292" y1="125" x2="320" y2="119" stroke="#0E6251" stroke-width="0.9" marker-end="url(#tG)"/>
+  <text x="322" y="121" font-size="5.3" fill="#0E6251">İ<tspan dy="1.1" font-size="72%">0</tspan></text>
+  <line x1="292" y1="125" x2="292" y2="173" stroke="#1B4F72" stroke-width="1.1" marker-end="url(#tB)"/>
+  <text x="295" y="174" font-size="5.2" fill="#1B4F72">Ė<tspan dy="1.1" font-size="72%">1</tspan><tspan dy="-1.1">=Ė</tspan><tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="292" y1="125" x2="292" y2="75" stroke="#1B4F72" stroke-width="1" stroke-dasharray="2,1" marker-end="url(#tB)"/>
+  <text x="289" y="76" text-anchor="end" font-size="5.3" fill="#1B4F72">-Ė<tspan dy="1.1" font-size="72%">1</tspan></text>
+  <line x1="292" y1="125" x2="318" y2="158" stroke="#7D3C98" stroke-width="1.1" marker-end="url(#tP)"/>
+  <text x="321" y="160" font-size="5.5" fill="#7D3C98">İ<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="292" y1="125" x2="266" y2="92" stroke="#7D3C98" stroke-width="0.9" stroke-dasharray="2,1" marker-end="url(#tP)"/>
+  <text x="262" y="90" text-anchor="end" font-size="5.3" fill="#7D3C98">-İ<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="266" y1="92" x2="294" y2="86" stroke="#999" stroke-width="0.6" stroke-dasharray="1.5,1"/>
+  <line x1="320" y1="119" x2="294" y2="86" stroke="#999" stroke-width="0.6" stroke-dasharray="1.5,1"/>
+  <line x1="292" y1="125" x2="294" y2="86" stroke="#B03A2E" stroke-width="1.2" marker-end="url(#tR)"/>
+  <text x="297" y="88" font-size="5.8" font-weight="bold" fill="#B03A2E">İ<tspan dy="1.1" font-size="72%">1</tspan></text>
+  <line x1="292" y1="125" x2="278" y2="174" stroke="#0E6251" stroke-width="1.2" marker-end="url(#tG)"/>
+  <text x="274" y="174" text-anchor="end" font-size="5.8" font-weight="bold" fill="#0E6251">U̇<tspan dy="1.1" font-size="72%">2</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="278" y1="174" x2="283" y2="180" stroke="#D35400" stroke-width="0.9"/>
+  <line x1="283" y1="180" x2="292" y2="173" stroke="#D35400" stroke-width="0.9"/>
+  <text x="285" y="186.5" text-anchor="middle" font-size="4.6" fill="#D35400">İ<tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'Z</tspan><tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'</tspan></text>
+  <line x1="292" y1="75" x2="293" y2="70" stroke="#B03A2E" stroke-width="0.9"/>
+  <line x1="293" y1="70" x2="282" y2="68" stroke="#B03A2E" stroke-width="0.9"/>
+  <line x1="292" y1="125" x2="282" y2="68" stroke="#B03A2E" stroke-width="1.2" marker-end="url(#tR)"/>
+  <text x="279" y="68" text-anchor="end" font-size="5.8" font-weight="bold" fill="#B03A2E">U̇<tspan dy="1.1" font-size="72%">1</tspan></text>
+  <text x="303" y="147" font-size="4.9" fill="#7D3C98">φ<tspan dy="1" font-size="72%">2</tspan></text>
+  <text x="300" y="192" text-anchor="middle" font-size="5" fill="#333">容性重时 U<tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'&gt;E</tspan><tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">'(外特性上翘)</tspan></text>
+</svg>
+
+    </div>
+
+    
+<svg viewBox="0 0 360 92" width="100%" class="diag" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="cB" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#0F5257"/></marker>
+    <marker id="cR" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#C0392B"/></marker>
+  </defs>
+  <rect x="1" y="1" width="358" height="90" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7"/>
+  <circle cx="48" cy="46" r="35" fill="#fff" stroke="#0F5257" stroke-width="1"/>
+  <text x="48" y="20" text-anchor="middle" font-size="5.5" font-weight="bold">12</text>
+  <text x="64" y="24" text-anchor="middle" font-size="5.2">1</text>
+  <text x="74" y="34" text-anchor="middle" font-size="5.2">2</text>
+  <text x="78" y="48" text-anchor="middle" font-size="5.5">3</text>
+  <text x="74" y="62" text-anchor="middle" font-size="5.2">4</text>
+  <text x="64" y="72" text-anchor="middle" font-size="5.2">5</text>
+  <text x="48" y="77" text-anchor="middle" font-size="5.5">6</text>
+  <text x="32" y="72" text-anchor="middle" font-size="5.2">7</text>
+  <text x="22" y="62" text-anchor="middle" font-size="5.2">8</text>
+  <text x="18" y="48" text-anchor="middle" font-size="5.5">9</text>
+  <text x="22" y="34" text-anchor="middle" font-size="5.2">10</text>
+  <text x="32" y="24" text-anchor="middle" font-size="5.2" fill="#C0392B" font-weight="bold">11</text>
+  <line x1="48" y1="46" x2="48" y2="23" stroke="#0F5257" stroke-width="1.3" marker-end="url(#cB)"/>
+  <text x="51" y="33" font-size="5.3" fill="#0F5257" font-weight="bold">Ė<tspan dy="1.1" font-size="72%">UV</tspan></text>
+  <line x1="48" y1="46" x2="36" y2="26" stroke="#C0392B" stroke-width="1.1" marker-end="url(#cR)"/>
+  <text x="33" y="35" text-anchor="end" font-size="5.3" fill="#C0392B">Ė<tspan dy="1.1" font-size="72%">uv</tspan></text>
+  <circle cx="48" cy="46" r="1.5" fill="#111"/>
+  <text x="48" y="88" text-anchor="middle" font-size="5.2" fill="#0F5257">例:Y,d11(差30°)</text>
+
+  <text x="95" y="13" font-size="6.1" font-weight="bold" fill="#0F5257">电位升位图判定法 &amp; 作业4-11六组速查</text>
+  <text x="95" y="23" font-size="5.3" fill="#222">① 同名端极性总相同：同接参考同相(0°)，反接差180°；E<tspan dy="1.1" font-size="72%">ij</tspan><tspan dy="-1.1">=由i→j电位升高(V→U为Ė</tspan><tspan dy="1.1" font-size="72%">UV</tspan><tspan dy="-1.1">)</tspan></text>
+  <text x="95" y="32" font-size="5.3" fill="#222">② 相序规则：正相序(U→V→W顺时针互差120°)，Y星由中性点向外画；D三角画闭合三角形</text>
+  <text x="95" y="41" font-size="5.3" fill="#222">③ 时钟：固定一次Ė<tspan dy="1.1" font-size="72%">UV</tspan><tspan dy="-1.1">指12点，二次Ė</tspan><tspan dy="1.1" font-size="72%">uv</tspan><tspan dy="-1.1">顺时针每滞后30°加1点(如滞330°=超前30°=11点)</tspan></text>
+  <text x="95" y="51" font-size="5.3" fill="#C0392B" font-weight="bold">我国标准组别：Y,yn0(小配变) | Y,d11(中高压，抑制3次谐波) | YN,d11(超高压)</text>
+  <text x="95" y="61" font-size="5.3" fill="#0F5257">作业4-11结论：(a) D,y7(注:去右侧短接线后) | (b) Y,y4 | (c) Y,d5 | (d) D,y5 | (e) Y,y2 | (f) Y,d11</text>
+  <text x="95" y="71" font-size="5.3" fill="#333">奇偶规律：Y,y或D,d(同联接)必为偶数点(0,2,4,6,8,10)；Y,d或D,y(异联接)必为奇数点(1,3,5,7,9,11)</text>
+  <text x="95" y="81" font-size="5.3" fill="#B03A2E">⚠️一二次侧相序必须同为正或同为逆，否则三相相位错乱，无组别可言！</text>
+</svg>
+
+
+    <div class="box qa">
+      <b>【变压器高频抄写小题全集 (022-033, 4-1, 4-2, PPT4-Ex3)】</b><br>
+      <b>022.主磁通磁路区别：</b>变压器主磁通全程经高导磁铁心闭合；异步电机主磁通须两次穿过气隙进入转子铁心。<br>
+      <b>023/4-1.折算原因、方程与原则：</b>一二次侧无电的联系仅靠磁耦合，折算为消除互感耦合、建立单一等效交流电路。用匝数为 <span class="m">N<sub>1</sub></span> 的等效绕组取代实际二次绕组；原则：折算前后变压器传递的有功/无功功率及损耗完全等效，磁势平衡关系不变。<br>
+      <b>024/4-2.为何负载变化一次电流跟着变：</b>一次电压频率不变则主磁通 <span class="m">Φ<sub>m</sub></span> 基本不变，维持它的励磁磁势 <span class="m">İ<sub>0</sub>N<sub>1</sub></span> 不变。依磁势平衡 <span class="m">İ<sub>1</sub>N<sub>1</sub>+İ<sub>2</sub>N<sub>2</sub>=İ<sub>0</sub>N<sub>1</sub></span>，二次电流 <span class="m">İ<sub>2</sub></span> 变化时，一次电流必产生平衡增量 <span class="m">Δİ<sub>1</sub>=-İ<sub>2</sub>(N<sub>2</sub>/N<sub>1</sub>)</span>。<br>
+      <b>025.联接组别与无组别情况：</b>组别表示一二次侧线电势间的相位差（30°为1点）。若一、二次侧相序不一致（如一正一逆），三柱对应线电势相位差各不相同，则无组别可言。<br>
+      <b>026.组式不用Y,y而心式可用原因：</b>Y,y 无三次谐波电流通路，磁势正弦而铁心饱和使主磁通为平顶波、相电势呈尖顶波(峰值达基波140%~160%)危害绝缘。<b>组式</b>三相磁路独立，三次谐波磁通顺畅，故相电势严重畸变，不能用 Y,y（除非改带中性线 YN,y 或一侧接Δ）；<b>心式</b>三相三次谐波磁通同向，无法在铁心中闭合，被迫经油/箱壁高磁阻漏磁路闭合而被极大削弱，主磁通仍近似正弦，故小容量可用 Y,y。<br>
+      <b>027.★纠错：变压器二次不能短路 vs 异步机转子短路：</b>变压器二次短路时 <span class="m">I<sub>1</sub>, I<sub>2</sub></span> 骤增至额定数十倍，烧毁绕组（励磁支路非主要原因）；异步机堵转(<span class="m">s=1</span>)时电流亦极大不能久停，正常旋转后因 <span class="m">s</span> 很小(<span class="m">0.01~0.05</span>)，感应电势 <span class="m">sE<sub>r</sub></span> 极小且折算电阻 <span class="m">R<sub>r</sub>'/s</span> 极大，把转子电流限制在额定值内，故转子一直短路却可安全运行。<br>
+      <b>028.单相正弦电压为何励磁电流非正弦：</b><span class="m">u<sub>1</sub></span> 正弦决定主磁通 <span class="m">Φ</span> 正弦，因铁心饱和与磁滞非线性，产生正弦磁通的 <span class="m">i<sub>0</sub></span> 必为含强3次谐波的尖顶波。<br>
+      <b>029.一侧接Δ为何改善两侧电势波形：</b>Δ闭合回路中3次谐波电势产生3次谐波环流，经磁势平衡补充了所需的3次谐波励磁分量，使主磁通及一二次侧电势均近似正弦波。<br>
+      <b>032.变压器要3次谐波电流而异步机抑制谐波：</b>变压器需非正弦(含3次谐波)励磁电流换取正弦磁通；异步机需空间正弦分布磁势，空间谐波产生附加损耗、转矩脉动及爬行，故用短距、分布绕组及对称三相抵消3倍数次谐波。<br>
+      <b>033.★纠错：为何Y或Δ接法线电势无3次谐波：</b>三相3次谐波电势<b>时间上同相位</b>(<span class="m">3×120°=360°</span>)。Y接时线电势 <span class="m">Ė<sub>UV3</sub>=Ė<sub>U3</sub>-Ė<sub>V3</sub>=0</span> 相互抵消；Δ接时3次谐波电势在三角形闭合回路产生环流，其压降几乎完全抵消相电势中的3次谐波(<span class="m">U̇<sub>uv3</sub>=Ė<sub>3</sub>-İ<sub>3</sub>Z<sub>3</sub>≈0</span>)。
+    </div>
+
+    <!-- ==================== ZONE 3: ASYNCHRONOUS MOTOR ==================== -->
+    <div class="sec-hd im">Ch5-6 异步电机原理与拖动 (IM)</div>
+
+    <div class="box im-bg">
+      <b>旋转磁场、等值电路与功率转矩链</b><br>
+      • <b>旋转磁场形成条件</b>：空间对称多相绕组 + 时间对称多相电流。<br>
+      • <b>同步转速</b>：<span class="m">n<sub>0</sub>=60f/p</span>；<b>转差率</b>：<span class="m">s=(n<sub>0</sub>-n)/n<sub>0</sub></span>；转子电势频率 <span class="m">f<sub>rf</sub>=sf</span>；极对数关系：<span class="m">p</span> 对极电角速度 <span class="m">ω=pΩ</span>。<br>
+      • <b>磁势公式</b>：单相基波脉振幅值 <span class="m">F<sub>r1</sub>=0.9N<sub>s</sub>k<sub>Ns</sub>I/p</span>（分解为两个幅值 <span class="m">0.5F<sub>r1</sub></span>、反向旋转磁势）；三相合成基波幅值 <b><span class="m">F<sub>sm1</sub>=1.5F<sub>r1</sub>=1.35N<sub>s</sub>k<sub>Ns</sub>I/p</span></b>，<span class="m">F<sub>s1</sub>(x,t)=F<sub>sm1</sub>sin(ωt-πx/τ)</span>；3倍数次谐波三相合成必为0。<br>
+      • <b>频率折算(零速等效)</b>：用电阻为 <span class="m">R<sub>r</sub>'/s</span> 的静止等效转子替代实际旋转转子；拆分 <span class="m">R<sub>r</sub>'/s = R<sub>r</sub>' + [(1-s)/s]R<sub>r</sub>'</span>，后项为模拟机械负载电阻。<br>
+      • <b>功率平衡链</b>：<span class="m">P<sub>1</sub>=√3U<sub>L</sub>I<sub>L</sub>cosφ<sub>s</sub>=3U<sub>s</sub>I<sub>s</sub>cosφ<sub>s</sub></span> → <span class="m">P<sub>cus</sub>=3I<sub>s</sub>²R<sub>s</sub></span>, <span class="m">P<sub>Fes</sub>=3I<sub>m</sub>²R<sub>m</sub></span> → <b>电磁功率 <span class="m">P<sub>em</sub>=P<sub>1</sub>-P<sub>cus</sub>-P<sub>Fes</sub>=3I<sub>r</sub>'²R<sub>r</sub>'/s</span></b> → 转子铜耗 <b><span class="m">P<sub>cur</sub>=sP<sub>em</sub>=3I<sub>r</sub>'²R<sub>r</sub>'</span></b> → 总机械功率 <b><span class="m">P<sub>M</sub>=(1-s)P<sub>em</sub>=3I<sub>r</sub>'²R<sub>r</sub>'(1-s)/s</span></b> → 轴输出 <b><span class="m">P<sub>2</sub>=P<sub>M</sub>-P<sub>0</sub></span></b> (<span class="m">P<sub>0</sub>=P<sub>fv</sub>+P<sub>杂</sub></span>)。<br>
+      • <b>转矩平衡</b>：<span class="m">T<sub>em</sub>=P<sub>em</sub>/Ω<sub>0</sub>=P<sub>M</sub>/Ω=9.55P<sub>em</sub>/n<sub>0</sub></span>；<span class="m">T=P<sub>2</sub>/Ω=T<sub>em</sub>-T<sub>0</sub></span>。<br>
+      • <b>机械特性三式</b>：① 物理式 <span class="m">T<sub>em</sub>=K<sub>T</sub>Φ<sub>m</sub>I<sub>r</sub>'cosφ<sub>r</sub></span> (<span class="m">cosφ<sub>r</sub>=(R<sub>r</sub>'/s)/√[(R<sub>r</sub>'/s)²+X<sub>r</sub>'²]</span>)；② 参数式 <span class="m">T<sub>em</sub>=3pU<sub>s</sub>²(R<sub>r</sub>'/s)/{2πf[(R<sub>s</sub>+R<sub>r</sub>'/s)²+(X<sub>s</sub>+X<sub>r</sub>')²]}</span>；<span class="m">s<sub>cr</sub>=±R<sub>r</sub>'/√[R<sub>s</sub>²+(X<sub>s</sub>+X<sub>r</sub>')²]</span>（正电动负发电），<span class="m">T<sub>max</sub>=3pU<sub>s</sub>²/{4πf[R<sub>s</sub>+√(R<sub>s</sub>²+(X<sub>s</sub>+X<sub>r</sub>')²)]}</span>；③ 实用式 <b><span class="m">T<sub>em</sub>/T<sub>max</sub>=2/(s/s<sub>cr</sub>+s<sub>cr</sub>/s)</span></b>，<span class="m">λ<sub>T</sub>=T<sub>max</sub>/T<sub>N</sub></span>，<b><span class="m">s<sub>cr</sub>=s<sub>N</sub>(λ<sub>T</sub>+√(λ<sub>T</sub>²-1))</span></b>，额定段线性近似 <b><span class="m">T=2T<sub>max</sub>s/s<sub>cr</sub></span></b>。<br>
+      • <b>参数测定</b>：① 直流测 <span class="m">R<sub>s</sub>=U<sub>dc</sub>/(2I<sub>dc</sub>)</span>(Y接)换算75°C；② 堵转(<span class="m">s=1</span>)测 <span class="m">R<sub>k</sub>=P<sub>sk</sub>/(3I<sub>sk</sub>²)=R<sub>s</sub>+R<sub>r</sub>'</span>, <span class="m">Z<sub>k</sub>=U<sub>sL</sub>/(√3I<sub>sk</sub>)</span>, <span class="m">X<sub>k</sub>=√(Z<sub>k</sub>²-R<sub>k</sub>²)=X<sub>s</sub>+X<sub>r</sub>'</span>（A/D/绕线按0.5:0.5，B按0.4:0.6）；③ 空载(<span class="m">s≈0</span>)作 <span class="m">P<sub>10</sub>-P<sub>cus</sub>=f(U<sub>sL</sub>²)</span> 截距得 <span class="m">P<sub>fv</sub></span>，<span class="m">Z<sub>0</sub>=U<sub>sL</sub>/(√3I<sub>s0</sub>)</span>, <span class="m">R<sub>0</sub>=(P<sub>10</sub>-P<sub>fv</sub>)/(3I<sub>s0</sub>²)</span>, <span class="m">R<sub>m</sub>=R<sub>0</sub>-R<sub>s</sub></span>, <span class="m">X<sub>m</sub>=X<sub>0</sub>-X<sub>s</sub></span>。
+    </div>
+
+    
+<svg viewBox="0 0 360 116" width="100%" class="diag" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="mK" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#111"/></marker>
+    <marker id="mP" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#4A235A"/></marker>
+    <marker id="mR" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#C0392B"/></marker>
+  </defs>
+  <!-- Left: T equivalent circuit -->
+  <rect x="1" y="1" width="136" height="114" rx="2" fill="#faf5ff" stroke="#d8b4fe" stroke-width="0.7"/>
+  <text x="69" y="9" text-anchor="middle" font-size="6.1" font-weight="bold" fill="#4A235A">异步机T型等值电路(s≠0)</text>
+  <line x1="16" y1="28" x2="32" y2="28" stroke="#111" stroke-width="0.8"/>
+  <circle cx="15" cy="28" r="1.4" fill="#fff" stroke="#111" stroke-width="0.7"/>
+  <circle cx="15" cy="76" r="1.4" fill="#fff" stroke="#111" stroke-width="0.7"/>
+  <text x="9" y="31" font-size="5.6">+</text>
+  <text x="5" y="54" font-size="6" font-weight="bold">U̇<tspan dy="1.1" font-size="72%">s</tspan></text>
+  <text x="9" y="77" font-size="5.8">-</text>
+  <line x1="19" y1="28" x2="28" y2="28" stroke="#C0392B" stroke-width="0.8" marker-end="url(#mR)"/>
+  <text x="24" y="23" text-anchor="middle" font-size="5.3" fill="#C0392B">İ<tspan dy="1.1" font-size="72%">s</tspan></text>
+  <rect x="32" y="25" width="12" height="5.5" fill="#fff" stroke="#111" stroke-width="0.7"/>
+  <text x="38" y="22" text-anchor="middle" font-size="5">R<tspan dy="1.1" font-size="72%">s</tspan></text>
+  <line x1="44" y1="28" x2="49" y2="28" stroke="#111" stroke-width="0.8"/>
+  <path d="M49,28 Q51.5,24 54,28 Q56.5,24 59,28 Q61.5,24 64,28" fill="none" stroke="#111" stroke-width="0.8"/>
+  <text x="56" y="22" text-anchor="middle" font-size="5">jX<tspan dy="1.1" font-size="72%">s</tspan></text>
+  <line x1="64" y1="28" x2="82" y2="28" stroke="#111" stroke-width="0.8"/>
+  <line x1="72" y1="28" x2="72" y2="39" stroke="#111" stroke-width="0.7"/>
+  <rect x="69" y="39" width="6" height="10" fill="#fff" stroke="#111" stroke-width="0.7"/>
+  <text x="67" y="46" text-anchor="end" font-size="4.9">R<tspan dy="1.1" font-size="72%">m</tspan></text>
+  <line x1="72" y1="49" x2="72" y2="54" stroke="#111" stroke-width="0.7"/>
+  <path d="M72,54 Q75,56 72,58 Q75,60 72,62 Q75,64 72,66" fill="none" stroke="#111" stroke-width="0.7"/>
+  <text x="67" y="63" text-anchor="end" font-size="4.9">jX<tspan dy="1.1" font-size="72%">m</tspan></text>
+  <line x1="72" y1="66" x2="72" y2="76" stroke="#111" stroke-width="0.7"/>
+  <text x="74" y="35" font-size="4.9" fill="#4A235A">İ<tspan dy="1.1" font-size="72%">m</tspan></text>
+  <path d="M82,28 Q84.5,24 87,28 Q89.5,24 92,28 Q94.5,24 97,28" fill="none" stroke="#111" stroke-width="0.8"/>
+  <text x="90" y="22" text-anchor="middle" font-size="5">jX<tspan dy="1.1" font-size="72%">r</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="97" y1="28" x2="103" y2="28" stroke="#111" stroke-width="0.8"/>
+  <rect x="103" y="25" width="12" height="5.5" fill="#fff" stroke="#111" stroke-width="0.7"/>
+  <text x="109" y="22" text-anchor="middle" font-size="5">R<tspan dy="1.1" font-size="72%">r</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="115" y1="28" x2="128" y2="28" stroke="#111" stroke-width="0.8"/>
+  <line x1="128" y1="28" x2="128" y2="42" stroke="#111" stroke-width="0.8"/>
+  <rect x="124" y="42" width="8" height="18" fill="#fff" stroke="#4A235A" stroke-width="0.8"/>
+  <text x="121" y="49" text-anchor="end" font-size="4.9" fill="#4A235A">1-s</text>
+  <line x1="111" y1="51" x2="121" y2="51" stroke="#4A235A" stroke-width="0.5"/>
+  <text x="116" y="57" text-anchor="middle" font-size="4.9" fill="#4A235A">s</text>
+  <text x="105" y="53" text-anchor="end" font-size="5.1" fill="#4A235A">R<tspan dy="1.1" font-size="72%">r</tspan><tspan dy="-1.1">'</tspan></text>
+  <line x1="128" y1="60" x2="128" y2="76" stroke="#111" stroke-width="0.8"/>
+  <line x1="16" y1="76" x2="128" y2="76" stroke="#111" stroke-width="0.8"/>
+  <text x="121" y="37" font-size="5" fill="#4A235A">İ<tspan dy="1.1" font-size="72%">r</tspan><tspan dy="-1.1">'</tspan></text>
+  <text x="69" y="88" text-anchor="middle" font-size="5" fill="#333">总等效电阻 R<tspan dy="1" font-size="72%">r</tspan><tspan dy="-1">'/s = R</tspan><tspan dy="1" font-size="72%">r</tspan><tspan dy="-1">' + (1-s)R</tspan><tspan dy="1" font-size="72%">r</tspan><tspan dy="-1">'/s</tspan></text>
+  <text x="69" y="97" text-anchor="middle" font-size="4.9" fill="#4A235A">电动(0&lt;s&lt;1): 模拟电阻&gt;0 出力</text>
+  <text x="69" y="106" text-anchor="middle" font-size="4.9" fill="#C0392B">回馈(s&lt;0)/反接(s&gt;1): 模拟电阻&lt;0</text>
+
+  <!-- Middle: IM Phasor Diagram -->
+  <rect x="140" y="1" width="96" height="114" rx="2" fill="#faf5ff" stroke="#d8b4fe" stroke-width="0.7"/>
+  <text x="188" y="9" text-anchor="middle" font-size="6.1" font-weight="bold" fill="#4A235A">时空矢量/相量图</text>
+  <line x1="184" y1="62" x2="230" y2="62" stroke="#111" stroke-width="0.9" marker-end="url(#mK)"/>
+  <text x="231" y="69" text-anchor="end" font-size="5">Φ̇<tspan dy="1" font-size="72%">m</tspan><tspan dy="-1">, F</tspan><tspan dy="1" font-size="72%">m</tspan></text>
+  <line x1="184" y1="62" x2="184" y2="102" stroke="#4A235A" stroke-width="1" marker-end="url(#mP)"/>
+  <text x="186" y="103" font-size="5" fill="#4A235A">Ė<tspan dy="1" font-size="72%">s</tspan><tspan dy="-1">=Ė</tspan><tspan dy="1" font-size="72%">r</tspan><tspan dy="-1">'</tspan></text>
+  <line x1="184" y1="62" x2="184" y2="20" stroke="#4A235A" stroke-width="0.9" stroke-dasharray="2,1" marker-end="url(#mP)"/>
+  <text x="182" y="23" text-anchor="end" font-size="5" fill="#4A235A">-Ė<tspan dy="1" font-size="72%">s</tspan></text>
+  <line x1="184" y1="62" x2="198" y2="57" stroke="#0E6251" stroke-width="0.9" marker-end="url(#mK)"/>
+  <text x="200" y="57" font-size="4.9" fill="#0E6251">İ<tspan dy="1" font-size="72%">m</tspan></text>
+  <line x1="184" y1="62" x2="173" y2="96" stroke="#7D3C98" stroke-width="1" marker-end="url(#mP)"/>
+  <text x="171" y="97" text-anchor="end" font-size="5.2" fill="#7D3C98">İ<tspan dy="1" font-size="72%">r</tspan><tspan dy="-1">'</tspan></text>
+  <line x1="184" y1="62" x2="195" y2="28" stroke="#7D3C98" stroke-width="0.8" stroke-dasharray="2,1" marker-end="url(#mP)"/>
+  <line x1="184" y1="62" x2="209" y2="23" stroke="#C0392B" stroke-width="1.1" marker-end="url(#mR)"/>
+  <text x="211" y="25" font-size="5.5" font-weight="bold" fill="#C0392B">İ<tspan dy="1" font-size="72%">s</tspan></text>
+  <line x1="184" y1="62" x2="176" y2="14" stroke="#C0392B" stroke-width="1.1" marker-end="url(#mR)"/>
+  <text x="174" y="16" text-anchor="end" font-size="5.5" font-weight="bold" fill="#C0392B">U̇<tspan dy="1" font-size="72%">s</tspan></text>
+  <text x="188" y="112" text-anchor="middle" font-size="4.6" fill="#555">İ<tspan dy="1" font-size="72%">r</tspan><tspan dy="-1">'滞Ė</tspan><tspan dy="1" font-size="72%">r</tspan><tspan dy="-1">'角φ</tspan><tspan dy="1" font-size="72%">r</tspan><tspan dy="-1"> | İ</tspan><tspan dy="1" font-size="72%">s</tspan><tspan dy="-1">=İ</tspan><tspan dy="1" font-size="72%">m</tspan><tspan dy="-1">-İ</tspan><tspan dy="1" font-size="72%">r</tspan><tspan dy="-1">'</tspan></text>
+
+  <!-- Right: IM T-n Characteristic -->
+  <rect x="239" y="1" width="120" height="114" rx="2" fill="#faf5ff" stroke="#d8b4fe" stroke-width="0.7"/>
+  <text x="299" y="9" text-anchor="middle" font-size="6.1" font-weight="bold" fill="#4A235A">异步机机械特性与区段</text>
+  <line x1="250" y1="74" x2="353" y2="74" stroke="#222" stroke-width="0.8" marker-end="url(#mK)"/>
+  <line x1="296" y1="110" x2="296" y2="14" stroke="#222" stroke-width="0.8" marker-end="url(#mK)"/>
+  <text x="352" y="81" text-anchor="end" font-size="5.4">T</text>
+  <text x="299" y="19" font-size="5.4">n</text>
+  <path d="M252,19 Q274,22 296,30 C320,39 332,44 332,49 C332,56 318,67 312,74 C308,80 305,95 303,105" fill="none" stroke="#4A235A" stroke-width="1.2"/>
+  <text x="293" y="33" text-anchor="end" font-size="5" fill="#4A235A">n<tspan dy="1" font-size="72%">0</tspan></text>
+  <text x="334" y="48" font-size="4.8" fill="#C0392B">T<tspan dy="1" font-size="72%">max</tspan></text>
+  <text x="334" y="54" font-size="4.6" fill="#C0392B">(s<tspan dy="1" font-size="72%">cr</tspan><tspan dy="-1">)</tspan></text>
+  <text x="315" y="71" font-size="4.8" fill="#1B4F72">T<tspan dy="1" font-size="72%">st</tspan></text>
+  <path d="M296,30 C318,47 332,65 332,74 C332,82 320,95 310,106" fill="none" stroke="#D35400" stroke-width="0.9" stroke-dasharray="2.5,1.2"/>
+  <text x="322" y="88" font-size="4.7" fill="#D35400">串R<tspan dy="1" font-size="72%">n</tspan><tspan dy="-1">(s</tspan><tspan dy="1" font-size="72%">cr</tspan><tspan dy="-1">=1)</tspan></text>
+  <text x="272" y="21" text-anchor="middle" font-size="4.9" fill="#0E6251">回馈s&lt;0</text>
+  <text x="322" y="35" font-size="4.9" fill="#4A235A">稳定段</text>
+  <text x="323" y="64" font-size="4.7" fill="#777">非稳定</text>
+  <text x="305" y="102" font-size="4.7" fill="#C0392B">反接s&gt;1</text>
+</svg>
+
+
+    <div class="box">
+      <b>异步机起动、调速与制动核心规律</b><br>
+      • <b>起动</b>：笼型降压起动 <span class="m">T<sub>st</sub>∝U²</span>（仅轻载）：<b>Y-Δ</b> <span class="m">I<sub>st</sub></span>及<span class="m">T<sub>st</sub></span>均降至Δ直接的 <b>1/3</b>；<b>自耦变比k</b>降为 <b><span class="m">1/k²</span></b>；绕线转子串合适电阻使 <b><span class="m">s<sub>cr</sub>=1</span></b>（<span class="m">R<sub>r</sub>'+R<sub>n</sub>'=√[R<sub>s</sub>²+(X<sub>s</sub>+X<sub>r</sub>')²]</span>）可以减小电流且以 <span class="m">T<sub>max</sub></span> 起动！<br>
+      • <b>转子串阻调速</b>：<span class="m">(T<sub>N</sub>/T<sub>L</sub>)(s<sub>L</sub>/s<sub>N</sub>)=1+R<sub>n</sub>/R<sub>r</sub></span> 或 <span class="m">s<sub>cr2</sub>=s<sub>cr1</sub>(1+R<sub>n</sub>/R<sub>r</sub>)</span>（大转矩用实用式！）；恒转矩时 <span class="m">I<sub>r</sub>, I<sub>s</sub>, P<sub>em</sub>, P<sub>1</sub></span> 均不变，唯 <span class="m">n↓, P<sub>2</sub>↓, P<sub>cur</sub>↑</span>。<br>
+      • <b>变极调速</b>：顺Y-反Y属恒功率(<span class="m">T∝p</span>)；Y-YY属恒转矩(<span class="m">T<sub>YY</sub>=T<sub>Y</sub></span>)；Δ-YY近似恒功率；变极时为保持转向不变，必须<b>任意对调两相电源进线</b>。<br>
+      • <b>变频调速</b>：基频以下须保持 <b><span class="m">E<sub>s</sub>/f=C</span></b>（防铁心饱和），属恒转矩调速，特性平行(<span class="m">Δn</span>恒定，<span class="m">T<sub>max</sub></span>恒定；若只保持 <span class="m">U<sub>s</sub>/f=C</span> 则低速受 <span class="m">R<sub>s</sub></span> 影响 <span class="m">T<sub>max</sub></span> 下降)；基频以上保持 <span class="m">U<sub>s</sub>=U<sub>N</sub></span>，弱磁升速，属近似恒功率，<span class="m">T<sub>max</sub>∝1/f²</span>。<br>
+      • <b>制动</b>：① <b>回馈(<span class="m">s&lt;0</span>)</b>：<span class="m">|n|&gt;|n<sub>0</sub>|</span>（变极/变频/负相序下放）；回馈特性最大转矩大于电动（因分母 <span class="m">R<sub>s</sub>+R<sub>r</sub>'/s</span> 异号相减！）。② <b>反接(<span class="m">s&gt;1</span>)</b>：改接电源两相(<span class="m">n<sub>0</sub>'=-n<sub>0</sub>, s=(n<sub>0</sub>'-n)/n<sub>0</sub>'</span>)或位能倒拉(<span class="m">n&lt;0, s=(n<sub>0</sub>-n)/n<sub>0</sub>&gt;1</span>)；<span class="m">P<sub>电</sub>+P<sub>机</sub></span> 全耗于转子电阻，需串联电阻限流。③ <b>能耗</b>：切交流、通直流，定义 <span class="m">v=-n/n<sub>0</sub></span>，<span class="m">T<sub>em</sub>=3I<sub>s</sub>²X<sub>m</sub>²(R<sub>r</sub>'/v)/{Ω<sub>0</sub>[(R<sub>r</sub>'/v)²+(X<sub>m</sub>+X<sub>r</sub>')²]}</span>；调直流电流或串转子电阻可调制动转矩。
+    </div>
+
+    <div class="box qa">
+      <b>【异步高频抄写小题全集 (031-077, 5-3, 5-8, 6-8, 6-16)】</b><br>
+      <b>031.电势频率：</b>定子频率等于电源频率 <span class="m">f</span>，转子频率 <span class="m">f<sub>rf</sub>=sf</span>。<br>
+      <b>034/037/057/5-3.转子磁势相对定子转速：</b>恒等于 <span class="m">n<sub>0</sub>=60f/p</span>，与转子转速 <span class="m">n</span> 无关！因 <span class="m">n=(1-s)n<sub>0</sub></span>，转子电流频率 <span class="m">sf</span> 生磁势相对转子转速 <span class="m">sn<sub>0</sub></span>，叠加 <span class="m">(1-s)n<sub>0</sub>+sn<sub>0</sub>=n<sub>0</sub></span>，故定转子磁势在空间始终相对静止。<br>
+      <b>035.变压器为何不生旋转磁势：</b>产生旋转磁场须空间对称绕组与时间对称电流；变压器三相绕组空间不对称(互成直线或各在独立柱上)，只生脉振磁势。<br>
+      <b>036.某相电流最大时磁势位置：</b>基波合成磁势 <span class="m">F<sub>s1</sub>(x,t)</span> 的幅值正好旋转到该相绕组的空间轴线上。<br>
+      <b>038/058.时空矢量图：</b>时间相量(单相正弦量)与空间矢量(三相合成旋转波)均以角频率 <span class="m">ω<sub>0</sub>=2πf</span> 旋转，可在不混淆物理意义前提下同图表示以解决相位关系；重合只表示相位同步，不表示该磁势由单相电流独自产生。<br>
+      <b>039.为何拆分转子电阻：</b>将 <span class="m">R<sub>r</sub>'/s</span> 拆为实际铜耗电阻 <span class="m">R<sub>r</sub>'</span> 和模拟机械负载电阻 <span class="m">[(1-s)/s]R<sub>r</sub>'</span>，便于清晰建立功率平衡方程。<br>
+      <b>040/052.频率折算与绕组折算：</b>转子转动时电流频率 <span class="m">sf≠f</span> 无法与定子相加，用电阻 <span class="m">R<sub>r</sub>'/s</span> 静止等效转子替代；条件是定转子磁势不变且折算后电流、功率等效，绕组系数匝数满足 <span class="m">N<sub>s</sub>k<sub>Ns</sub>=N<sub>r</sub>k<sub>Nr</sub></span>。不影响定子侧电流、功率因数、输入及电磁功率。<br>
+      <b>042.起动5倍电流为何转矩非5倍：</b><span class="m">T<sub>em</sub>=K<sub>T</sub>Φ<sub>m</sub>I<sub>r</sub>'cosφ<sub>r</sub></span>；起动时 <span class="m">s=1</span>，转子功率因数 <span class="m">cosφ<sub>r</sub></span> 很低(~0.3)，且大电流引起定子漏阻抗压降增大导致主磁通 <span class="m">Φ<sub>m</sub></span> 明显下降。<br>
+      <b>043.三种转矩式用途：</b>物理式(机理与功率因数分析)；参数式(理论参数影响与画机械特性)；实用式(额定工程计算，仅用铭牌 <span class="m">T<sub>N</sub>, s<sub>N</sub>, λ<sub>T</sub></span>)。<br>
+      <b>044/6-8.变频必同步调压：</b>由 <span class="m">U<sub>s</sub>≈E<sub>s</sub>=4.44fN<sub>s</sub>k<sub>Ns</sub>Φ<sub>m</sub></span>，基频以下若不降压，降频必致 <span class="m">Φ<sub>m</sub></span> 激增、铁心严重饱和、励磁电流猛增烧毁绕组。<br>
+      <b>045.调压为何不改异步机n<sub>0</sub>：</b>异步机 <span class="m">n<sub>0</sub>=60f/p</span> 只与电源频率和极对数有关；DCM <span class="m">n<sub>0</sub>=U/C<sub>e</sub></span> 正比于电压。<br>
+      <b>047/048.绕线串阻起动：</b>串电阻增大了转子功率因数且使 <span class="m">s<sub>cr</sub></span> 右移(<span class="m">T<sub>max</sub></span> 不变)；当 <span class="m">s<sub>cr</sub>=1</span> 时达最大起动转矩，电阻过大反而使 <span class="m">s<sub>cr</sub>&gt;1</span> 导致起动转矩回落且损耗大；起动后必须切除以提高运行效率。<br>
+      <b>049.Y-Δ不能带额定负载起动：</b>星接每相电压降为 <span class="m">1/√3</span>，起动转矩降为角接的 <span class="m">1/3</span>，常低于额定负载转矩。<br>
+      <b>051/5-8.★纠错：增载/减载变化：</b>负载增加→<span class="m">n↓</span>→<b><span class="m">s↑</span></b>→<span class="m">E<sub>rf</sub>↑</span>→<span class="m">I<sub>r</sub>'↑</span>→<span class="m">I<sub>s</sub>↑, P<sub>1</sub>↑</span>（减载则全部反向！）。<br>
+      <b>054.★纠错：三态转差率：</b>电动 <span class="m">0&lt;s&lt;1</span> (<span class="m">0&lt;n&lt;n<sub>0</sub></span>)；回馈 <span class="m">s&lt;0</span> (<span class="m">n&gt;n<sub>0</sub></span>)；反接 <b><span class="m">s&gt;1</span></b> (<span class="m">n</span> 与 <span class="m">n<sub>0</sub></span> 反向，<span class="m">n&lt;0</span>)。<br>
+      <b>056.能耗制动增转矩：</b>① 增大定子直流励磁电流 <span class="m">I<sub>dc</sub></span>；② 转子外串附加电阻。<br>
+      <b>060.实用式近似条件：</b>① 忽略定子电阻 <span class="m">R<sub>s</sub></span>（即 <span class="m">s<sub>cr</sub>&gt;0.1~0.2</span>）；② 线性段要求 <span class="m">s≪s<sub>cr</sub></span> (<span class="m">s&lt;0.06</span>)。起动时 <span class="m">s=1</span> 违背 <span class="m">s≪s<sub>cr</sub></span>，不可用简化式算 <span class="m">T<sub>st</sub></span>！<br>
+      <b>062/063.变频特性差异：</b>恒 <span class="m">E<sub>s</sub>/f</span> 时不同频率 <span class="m">T<sub>max</sub></span> 恒定、特性平行；改恒 <span class="m">U<sub>s</sub>/f</span> 时受定子电阻压降影响，低频 <span class="m">T<sub>max</sub></span> 显著减小。基频以上恒 <span class="m">U<sub>s</sub></span> 升频，忽略 <span class="m">R<sub>s</sub></span> 得 <span class="m">T<sub>max</sub>∝1/f²</span> 急速下降。<br>
+      <b>065.调速性能比较：</b>变频调速范围宽、平滑无级、效率高、性能最好(设备贵)；变极有级平滑最差；变转差串阻损耗最大。<br>
+      <b>066.单相异步电机：</b>只用一相定子绕组生脉振磁势无起动转矩；需增设空间差90°起动绕组并串电容移相，使两绕组电流时间差近90°合成旋转磁场。<br>
+      <b>067/6-16.模拟电阻与制动功率去向：</b>电动输出机械功率 <span class="m">P<sub>M</sub></span>；回馈转差功率+部分机械功率回馈电网；反接将电网电功率+轴入机械功率全部消耗在转子回路电阻上。<br>
+      <b>071/6-17.减载50%自动调节：</b><span class="m">T<sub>L</sub>↓⇒T&gt;T<sub>L</sub>⇒n↑⇒s↓⇒T↓</span> 直至 <span class="m">T=T<sub>L</sub></span> 稳态；线性段 <span class="m">Δn'=0.5Δn<sub>N</sub></span>，故 <span class="m">1460→1480 r/min</span>。<br>
+      <b>074.反向回馈能否直接断交流改能耗：</b>不能！断交流后定子无励磁电流无法建立恒定磁场，必须向定子通入直流电才能能耗制动。<br>
+      <b>077.串阻调速转子功率因数：</b>拖恒转矩负载时 <span class="m">s/(R<sub>r</sub>+R<sub>n</sub>)</span> 为定值，故 <span class="m">cosφ<sub>r</sub></span> 基本不变（选B）。
+    </div>
+
+    <!-- ==================== ZONE 4: SYNCHRONOUS MACHINE ==================== -->
+    <div class="sec-hd sy">Ch7-8 同步发电机与同步电动机 (SM)</div>
+
+    <div class="box sy-bg">
+      <b>核心方程、双反应理论与功角(已修正凸极减号错误!)</b><br>
+      • 同步关系：<span class="m">f=pn/60</span>（<span class="m">n<sub>0</sub>=60f/p</span> 绝对恒速）；<span class="m">E<sub>a</sub>=4.44fN<sub>s</sub>k<sub>Ns</sub>Φ</span>。<br>
+      • <b>隐极等值方程(略<span class="m">R<sub>s</sub></span>)</b>：发电机 <b><span class="m">U̇<sub>s</sub>=Ė<sub>a</sub>-jX<sub>c</sub>İ<sub>a</sub></span></b> (<span class="m">Ė<sub>a</sub></span>超前<span class="m">U̇<sub>s</sub></span>, <span class="m">δ&gt;0</span>)；电动机 <b><span class="m">U̇<sub>s</sub>=Ė<sub>a</sub>+jX<sub>c</sub>İ<sub>a</sub></span></b> (<span class="m">U̇<sub>s</sub></span>超前<span class="m">Ė<sub>a</sub></span>, <span class="m">δ&lt;0</span>)。<br>
+      • <b>功角<span class="m">δ</span></b>：电压 <span class="m">U̇<sub>s</sub></span> 与电势 <span class="m">Ė<sub>a</sub></span> 时间相位差 = 气隙合成磁场与转子极轴空间电角度差。<br>
+      • <b>双反应与凸极 <span class="m">E<sub>Q</sub></span> 定位法</b>：转子磁极轴为直轴(<span class="m">d</span>轴，气隙小,<span class="m">X<sub>d</sub></span>大)，极间为交轴(<span class="m">q</span>轴，气隙大,<span class="m">X<sub>q</sub></span>小，与 <span class="m">Ė<sub>a</sub></span> 同相！)。<br>
+      &nbsp;&nbsp;发电机：<span class="m">Ė<sub>Q</sub>=U̇<sub>s</sub>+jX<sub>q</sub>İ<sub>a</sub></span>（确定<span class="m">q</span>轴与<span class="m">δ</span>），内功率因数角 <span class="m">ψ=δ-φ</span>，<span class="m">I<sub>d</sub>=I<sub>a</sub>sinψ, I<sub>q</sub>=I<sub>a</sub>cosψ</span>，<b><span class="m">E<sub>a</sub>=E<sub>Q</sub>+(X<sub>d</sub>-X<sub>q</sub>)I<sub>d</sub></span></b>（去磁加/助磁减）。<br>
+      &nbsp;&nbsp;电动机：<b><span class="m">Ė<sub>Q</sub>=U̇<sub>s</sub>-jX<sub>q</sub>İ<sub>a</sub></span></b>（<span class="m">δ&lt;0</span>），<span class="m">ψ=φ-δ</span>，若单位功率因数 <span class="m">E<sub>a</sub>=E<sub>Q</sub>+(X<sub>d</sub>-X<sub>q</sub>)I<sub>a</sub>sin|δ|</span>。<br>
+      • <b>★修正版功角/功率公式</b>：<br>
+      &nbsp;&nbsp;隐极发电机：<span class="m">P<sub>em</sub>=(3U<sub>s</sub>E<sub>a</sub>/X<sub>c</sub>)sinδ</span>（稳定区 <span class="m">0&lt;δ&lt;90°</span>）；电动机：<b><span class="m">P<sub>em</sub>=(3U<sub>s</sub>E<sub>a</sub>/X<sub>c</sub>)sin(-δ)</span></b>（稳定区 <span class="m">0&lt;-δ&lt;90°</span>）。<br>
+      &nbsp;&nbsp;凸极发电机：<b><span class="m">P<sub>em</sub>=(3U<sub>s</sub>E<sub>a</sub>/X<sub>d</sub>)sinδ + 1.5U<sub>s</sub>²(1/X<sub>q</sub> - 1/X<sub>d</sub>)sin(2δ)</span></b>（注意是 <b><span class="m">1/X<sub>q</sub> - 1/X<sub>d</sub></span></b>，原wb版误为加号！）；电动机将 <span class="m">δ</span> 换 <span class="m">-δ</span>；后项为<b>磁阻功率</b>(不需励磁亦有转矩→磁阻电机)，使最大功率点略提前于90°。<br>
+      • <b>实验测参</b>：Y接两端加直流 <span class="m">R<sub>s</sub>=U<sub>dc</sub>/(2I<sub>dc</sub>)</span>；同励磁开路线电压 <span class="m">U<sub>L0</sub></span> 与短路线电流 <span class="m">I<sub>Lk</sub></span> → <span class="m">Z<sub>s</sub>=(U<sub>L0</sub>/√3)/I<sub>Lk</sub>=√(R<sub>s</sub>²+X<sub>c</sub>²)≈X<sub>c</sub></span>。
+    </div>
+
+    
+<svg viewBox="0 0 360 156" width="100%" class="diag" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="sK" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#111"/></marker>
+    <marker id="sR" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#7A1C1C"/></marker>
+    <marker id="sB" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#1B4F72"/></marker>
+    <marker id="sG" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="#0E6251"/></marker>
+  </defs>
+  <!-- 1: Salient Generator EQ diagram -->
+  <rect x="1" y="1" width="118" height="78" rx="2" fill="#fff5f5" stroke="#f5b7b1" stroke-width="0.7"/>
+  <text x="60" y="9" text-anchor="middle" font-size="5.9" font-weight="bold" fill="#7A1C1C">凸极发电机E<tspan dy="1.1" font-size="72%">Q</tspan><tspan dy="-1.1">定位相量图</tspan></text>
+  <line x1="20" y1="68" x2="70" y2="68" stroke="#999" stroke-width="0.6" stroke-dasharray="1.5,1"/>
+  <text x="72" y="70" font-size="4.8" fill="#666">d轴</text>
+  <line x1="20" y1="68" x2="45.5" y2="14" stroke="#7A1C1C" stroke-width="1.2" marker-end="url(#sR)"/>
+  <text x="48" y="17" font-size="5.3" font-weight="bold" fill="#7A1C1C">Ė<tspan dy="1" font-size="72%">a</tspan></text>
+  <circle cx="41" cy="23.5" r="1.3" fill="#7A1C1C"/>
+  <text x="37" y="25" text-anchor="end" font-size="4.9" fill="#7A1C1C">Ė<tspan dy="1" font-size="72%">Q</tspan></text>
+  <line x1="20" y1="68" x2="43" y2="48.5" stroke="#1B4F72" stroke-width="1.1" marker-end="url(#sB)"/>
+  <text x="45" y="49" font-size="5.3" font-weight="bold" fill="#1B4F72">U̇<tspan dy="1" font-size="72%">s</tspan></text>
+  <line x1="20" y1="68" x2="52" y2="65" stroke="#0E6251" stroke-width="1" marker-end="url(#sG)"/>
+  <text x="54" y="65" font-size="5.1" fill="#0E6251">İ<tspan dy="1" font-size="72%">a</tspan></text>
+  <line x1="43" y1="48.5" x2="41" y2="23.5" stroke="#0E6251" stroke-width="0.8" stroke-dasharray="2,1"/>
+  <text x="45" y="37" font-size="4.6" fill="#0E6251">jX<tspan dy="1" font-size="72%">q</tspan><tspan dy="-1">İ</tspan><tspan dy="1" font-size="72%">a</tspan></text>
+  <text x="33" y="48" font-size="4.7" fill="#7A1C1C">δ</text>
+  <text x="39" y="61" font-size="4.7" fill="#0E6251">φ</text>
+  <text x="90" y="25" text-anchor="middle" font-size="4.8" fill="#333">步骤: Ė<tspan dy="1" font-size="72%">Q</tspan><tspan dy="-1">=U̇</tspan><tspan dy="1" font-size="72%">s</tspan><tspan dy="-1">+jX</tspan><tspan dy="1" font-size="72%">q</tspan><tspan dy="-1">İ</tspan><tspan dy="1" font-size="72%">a</tspan></text>
+  <text x="90" y="34" text-anchor="middle" font-size="4.8" fill="#333">定δ与q轴 → ψ=δ-φ</text>
+  <text x="90" y="43" text-anchor="middle" font-size="4.8" fill="#333">E<tspan dy="1" font-size="72%">a</tspan><tspan dy="-1">=E</tspan><tspan dy="1" font-size="72%">Q</tspan><tspan dy="-1">+(X</tspan><tspan dy="1" font-size="72%">d</tspan><tspan dy="-1">-X</tspan><tspan dy="1" font-size="72%">q</tspan><tspan dy="-1">)I</tspan><tspan dy="1" font-size="72%">d</tspan></text>
+  <text x="90" y="53" text-anchor="middle" font-size="4.7" fill="#7A1C1C">发感性滞后去磁(E<tspan dy="1" font-size="72%">a</tspan><tspan dy="-1">大)</tspan></text>
+  <text x="90" y="61" text-anchor="middle" font-size="4.7" fill="#0E6251">发容性超前助磁(E<tspan dy="1" font-size="72%">a</tspan><tspan dy="-1">小)</tspan></text>
+
+  <!-- 2: Synchronous Motor Constant Load Varying Excitation -->
+  <rect x="121" y="1" width="118" height="78" rx="2" fill="#fff5f5" stroke="#f5b7b1" stroke-width="0.7"/>
+  <text x="180" y="9" text-anchor="middle" font-size="5.9" font-weight="bold" fill="#7A1C1C">同步电动机:恒载变励(AB/CD轨)</text>
+  <line x1="142" y1="68" x2="142" y2="24" stroke="#1B4F72" stroke-width="1.2" marker-end="url(#sB)"/>
+  <text x="139" y="24" text-anchor="end" font-size="5.3" font-weight="bold" fill="#1B4F72">U̇<tspan dy="1" font-size="72%">s</tspan></text>
+  <line x1="124" y1="45" x2="225" y2="45" stroke="#0E6251" stroke-width="0.7" stroke-dasharray="2,1"/>
+  <text x="125" y="42.5" font-size="4.6" fill="#0E6251">C(超前)</text>
+  <text x="236" y="42.5" text-anchor="end" font-size="4.6" fill="#0E6251">D(滞后)</text>
+  <line x1="188" y1="14" x2="188" y2="73" stroke="#7A1C1C" stroke-width="0.7" stroke-dasharray="2,1"/>
+  <text x="191" y="19" font-size="4.6" fill="#7A1C1C">A(过励)</text>
+  <text x="191" y="72" font-size="4.6" fill="#7A1C1C">B(欠励)</text>
+  <line x1="142" y1="68" x2="188" y2="20" stroke="#7A1C1C" stroke-width="1" marker-end="url(#sR)"/>
+  <text x="171" y="29" font-size="4.9" fill="#7A1C1C">Ė<tspan dy="1" font-size="72%">a1</tspan></text>
+  <line x1="142" y1="68" x2="128" y2="45" stroke="#0E6251" stroke-width="0.9" marker-end="url(#sG)"/>
+  <text x="126" y="55" font-size="4.7" fill="#0E6251">İ<tspan dy="1" font-size="72%">a1</tspan></text>
+  <line x1="142" y1="68" x2="188" y2="24" stroke="#7A1C1C" stroke-width="0.8" stroke-dasharray="1.5,1"/>
+  <line x1="142" y1="68" x2="188" y2="52" stroke="#7A1C1C" stroke-width="1" marker-end="url(#sR)"/>
+  <text x="176" y="59" font-size="4.9" fill="#7A1C1C">Ė<tspan dy="1" font-size="72%">a2</tspan></text>
+  <line x1="142" y1="68" x2="165" y2="45" stroke="#0E6251" stroke-width="0.9" marker-end="url(#sG)"/>
+  <text x="157" y="42" font-size="4.7" fill="#0E6251">İ<tspan dy="1" font-size="72%">a2</tspan></text>
+  <line x1="188" y1="20" x2="142" y2="24" stroke="#999" stroke-width="0.6"/>
+  <line x1="188" y1="52" x2="142" y2="24" stroke="#999" stroke-width="0.6"/>
+  <text x="180" y="77" text-anchor="middle" font-size="4.6" fill="#333">I<tspan dy="1" font-size="72%">a</tspan><tspan dy="-1">cosφ=C, E</tspan><tspan dy="1" font-size="72%">a</tspan><tspan dy="-1">sin(-δ)=C | δ</tspan><tspan dy="1" font-size="72%">电</tspan><tspan dy="-1">&lt;0</tspan></text>
+
+  <!-- 3: Power-Angle Curve -->
+  <rect x="241" y="1" width="118" height="78" rx="2" fill="#fff5f5" stroke="#f5b7b1" stroke-width="0.7"/>
+  <text x="300" y="9" text-anchor="middle" font-size="5.9" font-weight="bold" fill="#7A1C1C">隐极/凸极功角特性 P(δ)</text>
+  <line x1="250" y1="64" x2="352" y2="64" stroke="#222" stroke-width="0.8" marker-end="url(#sK)"/>
+  <line x1="254" y1="73" x2="254" y2="14" stroke="#222" stroke-width="0.8" marker-end="url(#sK)"/>
+  <text x="351" y="71" text-anchor="end" font-size="5.1">δ</text>
+  <text x="257" y="19" font-size="5.1">P</text>
+  <path d="M254,64 Q278,24 302,24 Q326,24 350,64" fill="none" stroke="#1B4F72" stroke-width="1"/>
+  <path d="M254,64 Q266,48 278,48 Q290,48 302,64 Q314,74 326,74 Q338,74 350,64" fill="none" stroke="#999" stroke-width="0.7" stroke-dasharray="2,1"/>
+  <path d="M254,64 Q274,16 292,16 Q315,16 350,64" fill="none" stroke="#7A1C1C" stroke-width="1.1"/>
+  <line x1="302" y1="64" x2="302" y2="24" stroke="#999" stroke-width="0.5" stroke-dasharray="1.5,1"/>
+  <text x="302" y="71" text-anchor="middle" font-size="4.8">90°</text>
+  <text x="344" y="71" text-anchor="middle" font-size="4.8">180°</text>
+  <text x="310" y="21" font-size="4.8" fill="#7A1C1C">凸极总P</text>
+  <text x="315" y="34" font-size="4.8" fill="#1B4F72">隐极</text>
+  <text x="323" y="54" font-size="4.6" fill="#666">磁阻2δ</text>
+
+  <!-- 4: Bottom Left: V-Curve -->
+  <rect x="1" y="82" width="177" height="73" rx="2" fill="#fff5f5" stroke="#f5b7b1" stroke-width="0.7"/>
+  <text x="89" y="90" text-anchor="middle" font-size="5.9" font-weight="bold" fill="#7A1C1C">同步电动机 V 形曲线 (I<tspan dy="1" font-size="72%">a</tspan><tspan dy="-1"> - I</tspan><tspan dy="1" font-size="72%">f</tspan><tspan dy="-1">)</tspan></text>
+  <line x1="20" y1="144" x2="170" y2="144" stroke="#222" stroke-width="0.8" marker-end="url(#sK)"/>
+  <line x1="20" y1="144" x2="20" y2="94" stroke="#222" stroke-width="0.8" marker-end="url(#sK)"/>
+  <text x="169" y="152" text-anchor="end" font-size="5">I<tspan dy="1" font-size="72%">f</tspan></text>
+  <text x="15" y="99" text-anchor="end" font-size="5">I<tspan dy="1" font-size="72%">a</tspan></text>
+  <path d="M72,143 Q86,120 100,101" fill="none" stroke="#1B4F72" stroke-width="0.8" stroke-dasharray="2,1"/>
+  <text x="103" y="102" font-size="4.8" fill="#1B4F72">cosφ=1</text>
+  <path d="M36,138 Q48,118 65,102" fill="none" stroke="#C0392B" stroke-width="0.9"/>
+  <text x="23" y="105" font-size="4.7" fill="#C0392B">失步线</text>
+  <text x="23" y="112" font-size="4.5" fill="#C0392B">|δ|=90°</text>
+  <path d="M36,138 Q72,143 135,130" fill="none" stroke="#111" stroke-width="0.9"/>
+  <text x="137" y="131" font-size="4.6">P<tspan dy="1" font-size="72%">2</tspan><tspan dy="-1">=0</tspan></text>
+  <path d="M46,124 Q82,128 142,116" fill="none" stroke="#111" stroke-width="0.9"/>
+  <text x="144" y="118" font-size="4.6">P<tspan dy="1" font-size="72%">21</tspan></text>
+  <path d="M62,107 Q94,112 150,101" fill="none" stroke="#111" stroke-width="0.9"/>
+  <text x="152" y="103" font-size="4.6">P<tspan dy="1" font-size="72%">22</tspan><tspan dy="-1">&gt;P</tspan><tspan dy="1" font-size="72%">21</tspan></text>
+  <text x="50" y="152" font-size="4.9" fill="#C0392B">欠励(滞后φ&gt;0)</text>
+  <text x="112" y="152" font-size="4.9" fill="#0E6251">过励(超前φ&lt;0)</text>
+
+  <!-- 5: Bottom Right: Generator vs Motor -->
+  <rect x="181" y="82" width="178" height="73" rx="2" fill="#fff5f5" stroke="#f5b7b1" stroke-width="0.7"/>
+  <text x="270" y="90" text-anchor="middle" font-size="5.9" font-weight="bold" fill="#7A1C1C">隐极发/电动相量正负号一眼辨析</text>
+  <line x1="190" y1="120" x2="232" y2="120" stroke="#1B4F72" stroke-width="1" marker-end="url(#sB)"/>
+  <text x="218" y="127" font-size="4.9" fill="#1B4F72">U̇<tspan dy="1" font-size="72%">s</tspan></text>
+  <line x1="190" y1="120" x2="234" y2="102" stroke="#7A1C1C" stroke-width="1" marker-end="url(#sR)"/>
+  <text x="235" y="103" font-size="4.9" fill="#7A1C1C">Ė<tspan dy="1" font-size="72%">a</tspan></text>
+  <line x1="232" y1="120" x2="234" y2="102" stroke="#0E6251" stroke-width="0.8"/>
+  <line x1="190" y1="120" x2="216" y2="132" stroke="#0E6251" stroke-width="0.9" marker-end="url(#sG)"/>
+  <text x="217" y="135" font-size="4.9" fill="#0E6251">İ<tspan dy="1" font-size="72%">a</tspan><tspan dy="-1">(滞)</tspan></text>
+  <text x="220" y="145" text-anchor="middle" font-size="4.6" fill="#7A1C1C">发电机: Ė<tspan dy="1" font-size="72%">a</tspan><tspan dy="-1">超前U̇</tspan><tspan dy="1" font-size="72%">s</tspan><tspan dy="-1">(δ&gt;0)</tspan></text>
+  <text x="220" y="152" text-anchor="middle" font-size="4.6" fill="#333">U̇<tspan dy="1" font-size="72%">s</tspan><tspan dy="-1">=Ė</tspan><tspan dy="1" font-size="72%">a</tspan><tspan dy="-1">-jX</tspan><tspan dy="1" font-size="72%">c</tspan><tspan dy="-1">İ</tspan><tspan dy="1" font-size="72%">a</tspan></text>
+  <line x1="268" y1="93" x2="268" y2="153" stroke="#e2e8f0" stroke-width="0.7"/>
+  <line x1="278" y1="115" x2="320" y2="115" stroke="#1B4F72" stroke-width="1" marker-end="url(#sB)"/>
+  <text x="305" y="112" font-size="4.9" fill="#1B4F72">U̇<tspan dy="1" font-size="72%">s</tspan></text>
+  <line x1="278" y1="115" x2="324" y2="133" stroke="#7A1C1C" stroke-width="1" marker-end="url(#sR)"/>
+  <text x="326" y="135" font-size="4.9" fill="#7A1C1C">Ė<tspan dy="1" font-size="72%">a</tspan></text>
+  <line x1="324" y1="133" x2="320" y2="115" stroke="#0E6251" stroke-width="0.8"/>
+  <line x1="278" y1="115" x2="302" y2="99" stroke="#0E6251" stroke-width="0.9" marker-end="url(#sG)"/>
+  <text x="304" y="101" font-size="4.9" fill="#0E6251">İ<tspan dy="1" font-size="72%">a</tspan><tspan dy="-1">(超)</tspan></text>
+  <text x="313" y="145" text-anchor="middle" font-size="4.6" fill="#7A1C1C">电动机: U̇<tspan dy="1" font-size="72%">s</tspan><tspan dy="-1">超前Ė</tspan><tspan dy="1" font-size="72%">a</tspan><tspan dy="-1">(δ&lt;0)</tspan></text>
+  <text x="313" y="152" text-anchor="middle" font-size="4.6" fill="#333">U̇<tspan dy="1" font-size="72%">s</tspan><tspan dy="-1">=Ė</tspan><tspan dy="1" font-size="72%">a</tspan><tspan dy="-1">+jX</tspan><tspan dy="1" font-size="72%">c</tspan><tspan dy="-1">İ</tspan><tspan dy="1" font-size="72%">a</tspan></text>
+</svg>
+
+
+    <div class="box qa">
+      <b>【同步机高频简答 &amp; 规律速抄 (7-4, 无穷大电网, V曲线, 起动)】</b><br>
+      <b>电枢反应性质：</b>交轴分量 <span class="m">F<sub>aq</sub></span> 对主磁场起<b>扭曲</b>作用(实现机电能量转换)；直轴分量 <span class="m">F<sub>ad</sub></span> 对主磁场起<b>去磁或助磁</b>作用：<b>发电机</b>感性(滞后)去磁、容性(超前)助磁；<b>电动机</b>过励(电流超前)去磁、欠励(电流滞后)助磁！<br>
+      <b>作业7-4(突加负载端电压变化)：</b>相电压/电流不变时，滞后感性负载所需 <span class="m">E<sub>a</sub></span> 大于超前容性负载。故励磁不变时，突加感性负载端电压显著下降(外特性下降)，突加容性负载端电压显著升高(外特性上翘)；欲维持端电压恒定须调节励磁电流 <span class="m">I<sub>f</sub></span>。<br>
+      <b>外特性上升/下降原因：</b>感性/阻性负载因去磁电枢反应及漏阻抗压降使外特性下降；容性负载(且负载容抗大于 <span class="m">X<sub>c</sub></span> 时)因助磁电枢反应使外特性上升。<br>
+      <b>磁阻转矩与反应式同步机：</b>凸极转子交直轴磁阻不等(<span class="m">X<sub>d</sub>&gt;X<sub>q</sub></span>)，定子磁通斜穿气隙产生切向磁拉力即磁阻转矩，即使无励磁亦可依靠磁阻转矩拖转运行(称磁阻/反应式同步电动机)。<br>
+      <b>无穷大电网与V形曲线4结论：</b>①恒励增载：功角 <span class="m">|δ|↑, I<sub>a</sub>↑</span>，功角超90°即失步；②恒载变励：维持 <span class="m">E<sub>a</sub>sin(-δ)=C</span>(AB线)与 <span class="m">I<sub>a</sub>cosφ=C</span>(CD线)，正常励磁时 <span class="m">cosφ=1</span> 电枢电流 <span class="m">I<sub>a</sub></span> 最小；③励磁过小使 <span class="m">-δ&gt;90°</span> 致电磁转矩失步；④空载过励(<span class="m">P≈0, cosφ→0</span>超前)专发容性无功提高电网功率因数，称<b>同步补偿机(调相机)</b>。<br>
+      <b>同步电动机为何不能自行起动及3种起动法：</b>静止时转子有大惯性，定子旋转磁场(50Hz)每半周期交替产生反向电磁转矩，周期平均转矩为0，电机剧烈振动无法起动。起动法：① <b>变频起动</b>(低频让转子半周期同步锁定)；② <b>原动机拖动</b>至同步后切除；③ <b>阻尼绕组异步起动</b>：1)励磁绕组短接(防高压损坏)；2)定子加三相电源异步加速至接近 <span class="m">n<sub>0</sub></span>；3)励磁通入直流电牵入同步（阻尼绕组在稳态同步时无电流，转速偏离同步时产生阻尼转矩增稳）。<br>
+      <b>永磁同步(PMSM)：</b>转子用永磁体替代励磁绕组，<span class="m">U̇<sub>s</sub>=Ė<sub>a</sub>+İ<sub>a</sub>R<sub>s</sub>+jİ<sub>d</sub>X<sub>d</sub>+jİ<sub>q</sub>X<sub>q</sub></span>；效率高功率密度大，但需变频器起动，气隙磁场不可直接调节。
+    </div>
+
+  </div>
+</div>
+
+
+<div class="page" id="page2">
+  <div class="topbar">
+    <span><b>电机拖动基础 · 考场半开卷速查表（背面）</b> — 全套 PPT 例题 + 全部作业计算题秒杀模板 + 考场防坑清单</span>
+    <span>标全公式/原题数值/易错点 — 改数题直接套用!</span>
+  </div>
+  <div class="cols" id="cols2">
+
+    <!-- ==================== CH2 DC PRINCIPLE EXAMPLES ==================== -->
+    <div class="sec-hd dc">Ch2 直流原理 — 计算全模板</div>
+
+    <div class="ex dc-b">
+      <div class="ex-t">【PPT2-1(p66)】已知一点 E<sub>a</sub>, n 求起动与任意转速</div>
+      <b>题：</b>他励 <span class="m">R<sub>a</sub>=1Ω, n=500</span>时 <span class="m">E<sub>a</sub>=50V</span>；若 <span class="m">U=150V</span>，求起动电流及 <span class="m">n=1000/1460</span> 时 <span class="m">E<sub>a</sub>, I<sub>a</sub></span>。<br>
+      <b>套：</b>① 起动 <span class="m">n=0⇒E<sub>a</sub>=0, I<sub>st</sub>=U/R<sub>a</sub>=150/1=150A</span>；② <span class="m">C<sub>e</sub>=E<sub>a</sub>/n=50/500=0.1</span>；<br>
+      ③ <span class="m">E<sub>a</sub>=C<sub>e</sub>n</span> (<span class="m">100V / 146V</span>)；④ <span class="m">I<sub>a</sub>=(U-E<sub>a</sub>)/R<sub>a</sub></span> (<span class="m">50A / 4A</span>)。
+    </div>
+
+    <div class="ex dc-b">
+      <div class="ex-t">【PPT2-2(p75) &amp; 作业2-12】估 R<sub>a</sub> + 固有特性两点作图</div>
+      <b>PPT题：</b><span class="m">P<sub>N</sub>=2.8kW, U<sub>N</sub>=220V, I<sub>N</sub>=15.6A, n<sub>N</sub>=1500</span>；<b>作业2-12：</b>求固有特性、50%负载转速及 <span class="m">n=1500</span> 时 <span class="m">I<sub>a</sub></span>。<br>
+      <b>套：</b>① <span class="m">η<sub>N</sub>=P<sub>N</sub>/(U<sub>N</sub>I<sub>N</sub>)</span> (PPT: 0.816; 作业: 0.79)；<br>
+      ② <span class="m">R<sub>a</sub>=0.5(1-η<sub>N</sub>)U<sub>N</sub>/I<sub>N</sub></span> (PPT: 1.3Ω; 作业: 0.57Ω)；<br>
+      ③ <span class="m">C<sub>e</sub>=(U<sub>N</sub>-I<sub>N</sub>R<sub>a</sub>)/n<sub>N</sub></span> (0.133 / 0.068)；<span class="m">C<sub>T</sub>=9.55C<sub>e</sub></span> (1.27 / 0.649)；<br>
+      ④ 理想空载 <span class="m">n<sub>0</sub>=U<sub>N</sub>/C<sub>e</sub></span> (1650 / 1618)；额定电磁转矩 <span class="m">T<sub>emN</sub>=C<sub>T</sub>I<sub>N</sub></span> (19.8 / 13.045N·m)；<br>
+      ⑤ 机械特性 <span class="m">n=n<sub>0</sub>-[R<sub>a</sub>/(C<sub>e</sub>C<sub>T</sub>)]T<sub>em</sub></span>，过 <span class="m">(0,n<sub>0</sub>)</span> 与 <span class="m">(T<sub>emN</sub>,n<sub>N</sub>)</span> 两点；50%负载 <span class="m">T=0.5T<sub>emN</sub></span> 代入得 <span class="m">n=1534</span>；转速特性 <span class="m">n=n<sub>0</sub>-(R<sub>a</sub>/C<sub>e</sub>)I<sub>a</sub></span> 代 <span class="m">n=1500</span> 得 <span class="m">I<sub>a</sub>=14.08A</span>。<br>
+      <span class="pit">坑：<span class="m">C<sub>T</sub>I<sub>N</sub>=T<sub>emN</sub></span>(19.8) 比轴转矩 <span class="m">9550P<sub>N</sub>/n<sub>N</sub></span>(17.8) 大出一个 <span class="m">T<sub>0</sub></span>！</span>
+    </div>
+
+    <div class="ex dc-b">
+      <div class="ex-t">【PPT2-3(p79)】他励 vs 串励四倍转矩对比</div>
+      <b>题：</b><span class="m">n=1000, I<sub>a</sub>=40A, R<sub>a</sub>=0.05Ω, U=110V</span>，若 <span class="m">T</span> 增至 4 倍求 <span class="m">I<sub>a</sub>, n</span>。<br>
+      <b>套：</b><span class="m">K<sub>e</sub>Φ<sub>0</sub>=(U-I<sub>a0</sub>R<sub>a</sub>)/n<sub>0</sub>=0.108</span>；<br>
+      ① 他励(<span class="m">Φ</span>常数)：<span class="m">T∝I<sub>a</sub>⇒I<sub>a</sub>=4I<sub>a0</sub>=160A</span>，<span class="m">n=(110-0.05×160)/0.108=944</span>；<br>
+      ② 串励(线性<span class="m">Φ∝I<sub>a</sub></span>)：<span class="m">T∝I<sub>a</sub>²⇒I<sub>a</sub>=√4·I<sub>a0</sub>=80A</span>，<span class="m">Φ=2Φ<sub>0</sub></span>，故 <span class="m">n=(110-0.05×80)/(2×0.108)=491</span>。
+    </div>
+
+    <div class="ex dc-b">
+      <div class="ex-t">【PPT2-4(p80) &amp; 作业2-13】DCM 功率与转矩平衡全套</div>
+      <b>PPT题：</b><span class="m">P<sub>N</sub>=2.7kW, U<sub>N</sub>=200V, n<sub>N</sub>=1500, η<sub>N</sub>=90%, R<sub>a</sub>=0.8Ω</span>。<br>
+      <b>七步连算：</b><span class="m">P<sub>1</sub>=P<sub>N</sub>/η<sub>N</sub>=3kW</span> → <span class="m">I<sub>N</sub>=P<sub>1</sub>/U<sub>N</sub>=15A</span> → <span class="m">P<sub>cua</sub>=I<sub>N</sub>²R<sub>a</sub>=180W</span> → <span class="m">P<sub>em</sub>=P<sub>1</sub>-P<sub>cua</sub>=2.82kW</span> → <span class="m">P<sub>0</sub>=P<sub>em</sub>-P<sub>N</sub>=0.12kW</span> → <span class="m">T<sub>em</sub>=9.55P<sub>em</sub>/n<sub>N</sub>=18.0N·m</span> → <span class="m">T=9.55P<sub>N</sub>/n<sub>N</sub>=17.2N·m</span> → <span class="m">T<sub>0</sub>=T<sub>em</sub>-T=0.8N·m</span>。(作业2-13：<span class="m">P<sub>1</sub>=2558W, I<sub>N</sub>=11.63A, P<sub>cua</sub>=244.8W, P<sub>em</sub>=2313.2W, P<sub>0</sub>=113.2W, T<sub>em</sub>=14.73, T<sub>0</sub>=0.72, T<sub>2</sub>=14.01N·m</span>)。
+    </div>
+
+    <div class="ex dc-b">
+      <div class="ex-t">【作业2-14】磁通与转速变化求新反电势</div>
+      原 <span class="m">E=K<sub>e</sub>Φn=218V</span>：(1)<span class="m">Φ'=0.9Φ⇒E'=0.9E=196.2V</span>；(2)<b><span class="m">I<sub>f</sub></span> 降10%</b>(弱饱和磁通降不到10%)：<span class="m">Φ'=(0.9~1)Φ⇒E'=196.2~218V</span>；(3)<span class="m">n'=1.2n⇒E'=261.6V</span>；(4)<span class="m">Φ'=0.9Φ, n'=1.1n⇒E'=0.9×1.1E=215.82V</span>。
+    </div>
+
+    <!-- ==================== CH3 DC DRIVE EXAMPLES ==================== -->
+    <div class="sec-hd dc">Ch3 直流拖动 — 调速与制动计算</div>
+
+    <div class="ex dc-b">
+      <div class="ex-t">【PPT3-1(p14) &amp; wb084】串阻/降压限流起动</div>
+      <b>题：</b>限 <span class="m">I<sub>am</sub>=λ<sub>i</sub>I<sub>N</sub></span> (<span class="m">λ<sub>i</sub>=2</span>或1.5; wb084: <span class="m">U<sub>N</sub>=220, P<sub>N</sub>=15kW, η<sub>N</sub>=85.3%, R<sub>a</sub>=0.2Ω</span>)。<br>
+      <b>套：</b>先求 <span class="m">I<sub>N</sub>=P<sub>N</sub>/(U<sub>N</sub>η<sub>N</sub>)</span> (wb084得80A)；直接起动 <span class="m">I<sub>st</sub>=U<sub>N</sub>/R<sub>a</sub></span> (1100A, 13.75倍)；<br>
+      ① 串阻限流：<span class="m">R<sub>c</sub>=U<sub>N</sub>/I<sub>am</sub>-R<sub>a</sub></span> (PPT: 5.8Ω; wb084: 1.64Ω)，不切稳态 <span class="m">n=[U<sub>N</sub>-I<sub>N</sub>(R<sub>a</sub>+R<sub>c</sub>)]/C<sub>e</sub></span> (821)；<br>
+      ② 降压限流：<span class="m">U<sub>st</sub>=I<sub>am</sub>R<sub>a</sub></span> (40.6V)，不升压稳态 <span class="m">n=(U<sub>st</sub>-I<sub>N</sub>R<sub>a</sub>)/C<sub>e</sub></span> (153)。
+    </div>
+
+    <div class="ex dc-b">
+      <div class="ex-t">【PPT3-2~4(p22-26) &amp; 作业3-13】串阻/降压/弱磁四特性</div>
+      <b>套路(必先求<span class="m">C<sub>e</sub>=(U<sub>N</sub>-I<sub>N</sub>R<sub>a</sub>)/n<sub>N</sub>, C<sub>T</sub>=9.55C<sub>e</sub>, n<sub>0</sub>=U<sub>N</sub>/C<sub>e</sub>, T<sub>emN</sub>=C<sub>T</sub>I<sub>N</sub></span>)：</b><br>
+      ① 串阻 <span class="m">R<sub>c</sub></span>：瞬时(<span class="m">n</span>不突变 <span class="m">E<sub>a</sub></span>不变) <span class="m">I<sub>a</sub>=(U-E<sub>a</sub>)/(R<sub>a</sub>+R<sub>c</sub>), T=C<sub>T</sub>I<sub>a</sub></span>；稳态(<span class="m">I<sub>a</sub>=I<sub>N</sub></span>) <span class="m">n=[U-I<sub>N</sub>(R<sub>a</sub>+R<sub>c</sub>)]/C<sub>e</sub></span>。两点 <span class="m">(0,n<sub>0</sub>)</span> 与 <span class="m">(T<sub>emN</sub>, n')</span>；<br>
+      ② 降压 <span class="m">U'=0.5U<sub>N</sub></span> 或 <span class="m">160V</span>：斜率不变，<span class="m">n<sub>0</sub>'=U'/C<sub>e</sub></span>，<span class="m">n=U'/C<sub>e</sub>-R<sub>a</sub>I<sub>a</sub>/C<sub>e</sub></span>(或0.5<span class="m">T<sub>N</sub></span>时 <span class="m">I<sub>a</sub>=0.5I<sub>N</sub></span>)；<br>
+      ③ <b>弱磁 <span class="m">Φ'=kΦ<sub>N</sub></span> (<span class="m">k=0.8</span>或0.9)</b>：空载 <span class="m">n<sub>0</sub>'=U<sub>N</sub>/(kC<sub>e</sub>)</span>；瞬时 <span class="m">I<sub>ab</sub>=(U<sub>N</sub>-kC<sub>e</sub>n<sub>N</sub>)/R<sub>a</sub></span>(剧增!), <span class="m">T<sub>b</sub>=kC<sub>T</sub>I<sub>ab</sub></span>；稳态(<span class="m">T=T<sub>N</sub></span>不变) <span class="m">I<sub>a</sub>'=I<sub>N</sub>/k</span>(比额定大!), <span class="m">n'=(U<sub>N</sub>-I<sub>a</sub>'R<sub>a</sub>)/(kC<sub>e</sub>)</span>！作业3-13点：<span class="m">(46.321, 1500/769/720/1858)</span>，转速点 <span class="m">(43, 1858)</span>。
+    </div>
+
+    <div class="ex dc-b">
+      <div class="ex-t">【PPT3-5(p29)】调速范围 D 与静差率 S<sub>max</sub> 互推</div>
+      <b>题：</b>调压调速 <span class="m">n<sub>N</sub>=1500, n<sub>0</sub>=1650⇒Δn<sub>N</sub>=150</span>。① 若 <span class="m">D=30</span> 求 <span class="m">S<sub>max</sub></span>；② 若 <span class="m">S<sub>max</sub>≤0.5</span> 求 <span class="m">D</span>。<br>
+      <b>套：</b>① <span class="m">n<sub>min</sub>=n<sub>N</sub>/D=50</span>，<span class="m">n<sub>0min</sub>=n<sub>min</sub>+Δn<sub>N</sub>=200</span>，<span class="m">S<sub>max</sub>=Δn<sub>N</sub>/n<sub>0min</sub>=150/200=0.75</span>；<br>
+      ② <span class="m">D=n<sub>N</sub>S<sub>max</sub>/[(1-S<sub>max</sub>)Δn<sub>N</sub>]=1500×0.5/(0.5×150)=10</span>。
+    </div>
+
+    <div class="ex dc-b">
+      <div class="ex-t">【PPT3-6(p41-43) &amp; 作业3-14】快停：反接/回馈/能耗电阻</div>
+      <b>PPT3-6：</b><span class="m">P<sub>N</sub>=12kW, U<sub>N</sub>=220, I<sub>N</sub>=62, n<sub>N</sub>=1340, R<sub>a</sub>=0.25Ω</span>，最大制动转矩 <span class="m">2T<sub>N</sub></span> (<span class="m">I<sub>a</sub>=-2I<sub>N</sub>=-124A</span>)。<br>
+      ① <b>电源反接：</b><span class="m">E<sub>aN</sub>=220-62×0.25=204.5V</span>。取 <span class="m">U=-220, E<sub>a</sub>=+204.5, I<sub>a</sub>=-124</span> → <span class="m">R<sub>c</sub>=(U-E<sub>aN</sub>)/I<sub>a</sub>-R<sub>a</sub>=(-220-204.5)/(-124)-0.25=3.17Ω</span>；<br>
+      ② <span class="m">0.2n<sub>N</sub></span>转<b>能耗</b>：<span class="m">E<sub>a</sub>=0.2E<sub>aN</sub>=40.9V, U=0</span> → <span class="m">R<sub>c</sub>=(0-40.9)/(-124)-0.25=0.08Ω</span>。<br>
+      <b>作业3-14</b>(<span class="m">C<sub>e</sub>=0.2076, I<sub>max</sub>=46.5A</span>)：(1) 回馈保持 <span class="m">I<sub>a</sub>=-46.5A</span>：<span class="m">U<sub>a</sub>=E<sub>a</sub>+I<sub>a</sub>R<sub>a</sub>=85.2V</span>；(2) 反接 <span class="m">U<sub>a</sub>=0</span> 时 <span class="m">n=-I<sub>a</sub>R<sub>a</sub>/C<sub>e</sub>=90</span>；(3) <span class="m">n=0</span> 时 <span class="m">U<sub>a</sub>=I<sub>a</sub>R<sub>a</sub>=-18.6V</span>；(4) 能耗 <span class="m">R<sub>c</sub>=C<sub>e</sub>n/I<sub>max</sub>-R<sub>a</sub>=1.832Ω</span>。
+    </div>
+
+    <div class="ex dc-b">
+      <div class="ex-t">【作业3-15, 3-16 &amp; wb083】位能下放(倒拉/能耗/回馈)</div>
+      <span class="pit">★符号铁律：下放重物时位能负载转矩与电动同向，若 <span class="m">T=T<sub>L</sub></span> 则 <span class="m">I<sub>a</sub>=+kI<sub>N</sub></span>(正值!), 而向下转速 <span class="m">n&lt;0</span> ⇒ <span class="m">E<sub>a</sub>=C<sub>e</sub>n&lt;0</span>!</span><br>
+      • <b>作业3-15</b>(<span class="m">C<sub>e</sub>=0.548, T<sub>L</sub>=T<sub>N</sub>⇒I<sub>a</sub>=29.5A</span>)：(1) 求稳速电枢压 <span class="m">U<sub>a</sub>=C<sub>e</sub>n+I<sub>a</sub>R<sub>a</sub>=-14.975V</span>；(2) 能耗 <span class="m">U<sub>a</sub>=0⇒n=-I<sub>a</sub>R<sub>a</sub>/C<sub>e</sub>=-73</span>；(3) 固有回馈 <span class="m">U<sub>a</sub>=-U<sub>N</sub>=-440V⇒n=(U<sub>a</sub>-I<sub>a</sub>R<sub>a</sub>)/C<sub>e</sub>=-876</span>。<br>
+      • <b>作业3-16</b>(<span class="m">C<sub>e</sub>=0.139, T<sub>L</sub>=0.8T<sub>N</sub>⇒I<sub>a</sub>=18.08A</span>)：(1) <span class="m">U<sub>a</sub>=-102.52V</span>(回馈)；(2) 转换瞬时 <span class="m">I<sub>a</sub>=-2I<sub>N</sub>=-45.2A⇒U<sub>a</sub>=47.804V</span>；(3) 稳速下放 <span class="m">U<sub>a</sub>=-199.82V</span>。<br>
+      • <b>wb083</b>(<span class="m">22kW, 220V, 0.1Ω, 115A, 1500, I<sub>max</sub>=2I<sub>N</sub></span>)：① <span class="m">0.9T<sub>N</sub></span> 能耗最小电阻 <span class="m">R<sub>c</sub>=E<sub>aN</sub>/I<sub>max</sub>-R<sub>a</sub>=0.811Ω</span>；② <span class="m">n=-1000, T<sub>L</sub>=0.7T<sub>N</sub></span>(<span class="m">I<sub>a</sub>=0.7×115</span>) 倒拉反转：<span class="m">U<sub>N</sub>=C<sub>e</sub>n+I<sub>a</sub>(R<sub>a</sub>+R<sub>c</sub>)⇒R<sub>c</sub>=(220-0.139×(-1000))/(0.7×115)-0.1=4.36Ω</span>，电阻损耗 <span class="m">P<sub>R</sub>=I<sub>a</sub>²R<sub>c</sub>=28.3kW</span>；③ 固有反接(电枢反压)回馈下放 <span class="m">n=(-220-0.7I<sub>N</sub>R<sub>a</sub>)/C<sub>e</sub>=-1641 r/min</span>。<br>
+      • <b>作业3-17(机电常数)：</b>(1)固有 <span class="m">0.04s</span>；(2)串 <span class="m">R<sub>c</sub>=R<sub>a</sub></span> 翻倍为 <span class="m">0.08s</span>；(3)弱磁一半 <span class="m">0.04/0.5²=0.16s</span>。
+    </div>
+
+    <div class="ex dc-b">
+      <div class="ex-t">【PPT3-7(p45-47)】运行中失磁定量计算(剩磁2%)</div>
+      <b>题：</b><span class="m">U<sub>N</sub>=220, I<sub>N</sub>=10, n<sub>N</sub>=1500, R<sub>a</sub>=1Ω, Φ<sub>剩</sub>=0.02Φ<sub>N</sub></span>。<br>
+      <b>满载</b>：<span class="m">E<sub>aN</sub>=210, T<sub>N</sub>=13.37</span>；断磁瞬 <span class="m">E<sub>a</sub>=0.02×210=4.2V, I<sub>a</sub>=215.8A, T=0.02×(215.8/10)T<sub>N</sub>=5.77N·m &lt; T<sub>N</sub></span> → 减速堵转 <span class="m">I<sub>a</sub>=220A, T=5.88N·m</span>(烧毁)！<br>
+      <b>10%轻载</b>：瞬时 <span class="m">T=5.76 &gt; 0.1T<sub>N</sub>(1.337)</span> → 加速！稳态 <span class="m">0.02I<sub>a</sub>=0.1I<sub>N</sub>⇒I<sub>a</sub>=50A</span>(5倍过流!), <span class="m">E<sub>a</sub>=220-50=170V</span> → <span class="m">n=170/(0.02×210)×1500=60714 r/min</span>(飞车)！
+    </div>
+
+    <!-- ==================== CH4 TRANSFORMER EXAMPLES ==================== -->
+    <div class="sec-hd tx">Ch4 变压器 — 标幺制与实验计算</div>
+
+    <div class="ex tx-b">
+      <div class="ex-t">【PPT4-1(p10) &amp; 作业4-13】额定电流 + 短路参数与效率</div>
+      • <b>PPT4-1：</b>三相 180kVA, 10/0.4kV → <span class="m">I<sub>1N</sub>=180/(√3×10)=10.4A, I<sub>2N</sub>=180/(√3×0.4)=259.8A</span>。<br>
+      • <b>作业4-13：</b><span class="m">Z<sub>k</sub>=U<sub>1k</sub>/I<sub>1k</sub>=48/20.8=2.31Ω</span>；<span class="m">R<sub>k</sub>=P<sub>k</sub>/I<sub>1k</sub>²=617/20.8²=1.43Ω</span>；<span class="m">X<sub>k</sub>=√(Z<sub>k</sub>²-R<sub>k</sub>²)=1.81Ω</span>；<br>
+      满载 <span class="m">S=50kVA, cosφ<sub>2</sub>=0.8, P<sub>0</sub>=186W, P<sub>k</sub>=617W</span>：<span class="m">η=50000×0.8/(50000×0.8+186+617)=98.03%</span>。
+    </div>
+
+    <div class="ex tx-b">
+      <div class="ex-t">【PPT4-3(p56)】Y,d 变压器心式 vs 组式 3次谐波大题</div>
+      一次Y接正弦压，二次d接：① <b>电流：</b>一次Y无3次；二次d相电流含3次环流、线电流无(心/组同)；② <b>磁通与相电势：</b>因二次d流过3次环流，两组均有微弱3次谐波；③ <b>线电压与相电压：</b>线电势无3次；一次相电压有微弱3次、二次相=线无3次；④ <b>若打开d角测开口电压并闭合测环流：</b>开口端电压=3倍3次谐波相电势，<b>组式较大</b>(铁心通路磁阻小)，心式较小；闭合后因环流去磁削弱3次磁通，两种结构环流均很小。
+    </div>
+
+    <div class="ex tx-b">
+      <div class="ex-t">【PPT4-4(p60-62)】单相双变压器系统标幺制(必会!)</div>
+      <b>题：</b><span class="m">V<sub>s</sub>=480V</span> → 1:10升压变 → <span class="m">Z<sub>line</sub>=20+j60Ω</span> → 20:1降压变 → <span class="m">Z<sub>load</sub>=10∠30°Ω</span>。选电源侧 <span class="m">V<sub>b1</sub>=480V, S<sub>b</sub>=10kVA</span>。<br>
+      <b>五步法：</b>① 分区求基准值：I区 <span class="m">V<sub>b1</sub>=480, I<sub>b1</sub>=20.83A, Z<sub>b1</sub>=23.04Ω</span>；II区 <span class="m">V<sub>b2</sub>=4800, I<sub>b2</sub>=2.083A, Z<sub>b2</sub>=2304Ω</span>；III区 <span class="m">V<sub>b3</sub>=4800/20=240V, I<sub>b3</sub>=21.67A, Z<sub>b3</sub>=5.76Ω</span>；<br>
+      ② 算标幺值：<span class="m">V<sub>s,pu</sub>=1∠0°</span>，<span class="m">Z<sub>line,pu</sub>=(20+j60)/2304=0.0087+j0.0260</span>，<span class="m">Z<sub>load,pu</sub>=10∠30°/5.76=1.736∠30°=1.505+j0.868</span>；<br>
+      ③ 串并联求解：<span class="m">I<sub>pu</sub>=1∠0°/(Z<sub>line,pu</sub>+Z<sub>load,pu</sub>)=0.569∠-30.6° pu</span>（注意0.569由此相除得来！）；<br>
+      ④ 还原功率：<span class="m">P<sub>load,pu</sub>=I<sub>pu</sub>²R<sub>load,pu</sub>=0.569²×1.505=0.487</span> → <span class="m">P<sub>load</sub>=0.487×10kVA=4870W</span>；线损 <span class="m">P<sub>line</sub>=0.569²×0.0087×10000=28.2W</span>。
+    </div>
+
+    <div class="ex tx-b">
+      <div class="ex-t">【PPT4-5(p63-64)】三相变压器标幺值与电压调整率 VR%</div>
+      <b>题：</b>50kVA, 13800/208V, Δ-Y, 高压侧 <span class="m">Z<sub>eq,pu</sub>=0.01+j0.07</span>，滞后0.8。<br>
+      ① 实际每相阻抗：高压Δ接相压=线压13800V，<span class="m">Z<sub>base</sub>=3V<sub>ph</sub>²/S<sub>3φ</sub>=3×13800²/50000=11426Ω</span> → <span class="m">Z<sub>eq</sub>=(0.01+j0.07)×11426=114.2+j800Ω</span>；<br>
+      ② 用标幺算VR%：<span class="m">V<sub>phase,load,pu</sub>=1∠0°+(0.01+j0.07)×1∠-36.87°=1.051∠2.73°</span> → <b><span class="m">VR%=(1.051-1)/1×100%=5.1%</span></b>。
+    </div>
+
+    <!-- ==================== CH5-6 IM EXAMPLES ==================== -->
+    <div class="sec-hd im">Ch5-6 异步电机 — 实验、综合与起重机计算</div>
+
+    <div class="ex im-b">
+      <div class="ex-t">【PPT5-1(p74) &amp; 作业5-16】频率、极对数与转速</div>
+      <span class="m">f=50Hz, p=2, s=0.05</span>：<span class="m">n<sub>0</sub>=60f/p=1500</span>；转子电流频 <span class="m">f<sub>rf</sub>=sf=2.5Hz</span>；转子磁势对转子转速 <span class="m">n<sub>fr</sub>=60f<sub>rf</sub>/p=sn<sub>0</sub>=75</span>；对空间转速 <span class="m">n<sub>0</sub>=1500</span>；转子转速 <span class="m">n=(1-s)n<sub>0</sub>=1425</span>。作业5-16空载990→<span class="m">n<sub>0</sub>=1000, p=3</span>，<span class="m">s<sub>满</sub>=0.04(2Hz), s<sub>空</sub>=0.01(0.5Hz)</span>。
+    </div>
+
+    <div class="ex im-b">
+      <div class="ex-t">【PPT5-3(p90) &amp; 作业5-19/5-20 &amp; wb088】功率转矩链大题</div>
+      • <b>PPT5-3 / 作业5-19：</b>50Hz, 380V, <span class="m">P<sub>N</sub>=100kW, n<sub>N</sub>=950, P<sub>fv</sub>=1kW</span>(<span class="m">I<sub>N</sub>=190, R<sub>s</sub>=0.07, P<sub>Fe</sub>=600W</span>)。<br>
+      ① <span class="m">n<sub>0</sub>=1000(p=3), s<sub>N</sub>=0.05</span>；② <span class="m">P<sub>em</sub>=(P<sub>N</sub>+P<sub>fv</sub>)/(1-s<sub>N</sub>)=101/0.95=106.3kW</span>；③ <span class="m">P<sub>cur</sub>=s<sub>N</sub>P<sub>em</sub>=5.3kW</span>；④ <span class="m">T<sub>emN</sub>=9.55P<sub>em</sub>/n<sub>0</sub>=1015.2N·m</span>；⑤ <span class="m">T<sub>N</sub>=9.55P<sub>N</sub>/n<sub>N</sub>=1005.3N·m</span>；⑥ <span class="m">T<sub>0</sub>=T<sub>emN</sub>-T<sub>N</sub>=10N·m</span>；⑦ <span class="m">cosφ=(P<sub>em</sub>+3I<sub>N</sub>²R<sub>s</sub>+P<sub>Fe</sub>)/(√3U<sub>N</sub>I<sub>N</sub>)=0.915</span>。<br>
+      • <b>wb088：</b>知 <span class="m">I<sub>r</sub>'=20.5A, s<sub>N</sub>=0.04, R<sub>r</sub>'=0.34, P<sub>fv</sub>+P<sub>杂</sub>=288W, p=2</span> → <b>直接用 <span class="m">P<sub>em</sub>=3I<sub>r</sub>'²R<sub>r</sub>'/s<sub>N</sub>=10.7kW</span></b>，<span class="m">T<sub>em</sub>=9.55×10700/1500=68.1N·m</span>，<span class="m">P<sub>M</sub>=(1-s)P<sub>em</sub>=10.27kW</span>，<span class="m">P<sub>2</sub>=P<sub>M</sub>-0.288≈10kW</span>，<span class="m">T<sub>2</sub>=9.55×10000/1440=66.3N·m</span>。<br>
+      • <b>作业5-20(T型等值电路全算)：</b><span class="m">Z<sub>r</sub>'=R<sub>r</sub>'/s+jX<sub>r</sub>'=7.20∠1.66°</span> → <span class="m">Z<sub>f</sub>=(Z<sub>m</sub>∥Z<sub>r</sub>')=6.26∠29.6°</span> → <span class="m">Z=Z<sub>s</sub>+Z<sub>f</sub>=6.77∠32.1°</span> → <span class="m">İ<sub>s</sub>=(U<sub>L</sub>/√3)/Z=18.76∠-32.1°A</span> → <span class="m">P<sub>cus</sub>=3I<sub>s</sub>²R<sub>s</sub>=310.4W</span> → <span class="m">P<sub>1</sub>=√3U<sub>L</sub>I<sub>s</sub>cos32.1°=6055.7W</span> → <span class="m">P<sub>em</sub>=P<sub>1</sub>-P<sub>cus</sub>=5743.9W</span> → <span class="m">P<sub>2</sub>=P<sub>em</sub>(1-s)-P<sub>0</sub>=5226W</span> → <span class="m">T<sub>2</sub>=9.55×5226/1176=42.44N·m</span>, <span class="m">η=86.3%</span>。
+    </div>
+
+    <div class="ex im-b">
+      <div class="ex-t">【PPT5-4(p108-113)】异步机堵转与空载实验测参步骤</div>
+      ① <b>直流测 <span class="m">R<sub>s</sub></span>：</b>Y接两端口加直流得 <span class="m">R<sub>s</sub>=U<sub>dc</sub>/(2I<sub>dc</sub>)</span>，换算 <span class="m">R<sub>75</sub>=R<sub>θ</sub>(234.5+75)/(234.5+θ)</span>；<br>
+      ② <b>堵转实验(<span class="m">n=0, s=1</span>，测 <span class="m">U<sub>sL</sub>, I<sub>sk</sub>, P<sub>sk</sub></span>)：</b>因低压略励磁，<span class="m">Z<sub>k</sub>=U<sub>sL</sub>/(√3I<sub>sk</sub>), R<sub>k</sub>=P<sub>sk</sub>/(3I<sub>sk</sub>²)=R<sub>s</sub>+R<sub>r</sub>'</span> ⇒ <span class="m">R<sub>r</sub>'=R<sub>k</sub>-R<sub>s</sub></span>，<span class="m">X<sub>k</sub>=√(Z<sub>k</sub>²-R<sub>k</sub>²)=X<sub>s</sub>+X<sub>r</sub>'</span>（A/D/绕线按 <span class="m">0.5:0.5</span>，B类 <span class="m">0.4:0.6</span>，C类 <span class="m">0.3:0.7</span>）；<br>
+      ③ <b>空载实验(<span class="m">s≈0</span>，测 <span class="m">U<sub>sL</sub>, I<sub>s0</sub>, P<sub>10</sub></span>)：</b>作 <span class="m">P<sub>10</sub>-P<sub>cus</sub>=f(U<sub>sL</sub>²)</span> 直线延长截纵轴得机械风摩损耗 <span class="m">P<sub>fv</sub></span>；取额定压数据 <span class="m">Z<sub>0</sub>=U<sub>sL</sub>/(√3I<sub>s0</sub>), R<sub>0</sub>=(P<sub>10</sub>-P<sub>fv</sub>)/(3I<sub>s0</sub>²), X<sub>0</sub>=√(Z<sub>0</sub>²-R<sub>0</sub>²)</span> ⇒ <span class="m">R<sub>m</sub>=R<sub>0</sub>-R<sub>s</sub>, X<sub>m</sub>=X<sub>0</sub>-X<sub>s</sub></span>。
+    </div>
+
+    <div class="ex im-b">
+      <div class="ex-t">【PPT6-1(p3-9) &amp; wb085/086】起动与串阻调速计算</div>
+      • <b>PPT6-1：</b>Y接380V(<span class="m">U<sub>s</sub>=220V</span>), 10kW, <span class="m">n<sub>N</sub>=1452(s<sub>N</sub>=0.032), R<sub>s</sub>=1.33, X<sub>s</sub>=2.43, R<sub>r</sub>'=1.12, X<sub>r</sub>'=4.4</span>。<br>
+      ① 起动 <span class="m">s=1</span>：<span class="m">I<sub>rS</sub>'≈U<sub>s</sub>/√[(R<sub>s</sub>+R<sub>r</sub>')²+(X<sub>s</sub>+X<sub>r</sub>')²]=30A</span>；<span class="m">cosφ<sub>rS</sub>=1.12/√(1.12²+4.4²)=0.247</span>；<span class="m">T<sub>emS</sub>=3×30²×1.12/(2π×1500/60)=19N·m</span>；<span class="m">s<sub>cr</sub>=1.12/√(1.33²+6.83²)=0.16</span>；<span class="m">T<sub>max</sub>=55.8N·m</span>。<br>
+      ② 若使 <span class="m">s<sub>cr</sub>=1</span> 最大转矩起动：<span class="m">R<sub>r总</sub>'=√[1.33²+(2.43+4.4)²]=6.96Ω</span>，此时 <span class="m">I<sub>rS</sub>'=20.5A, T<sub>emS</sub>=55.8N·m=T<sub>max</sub></span>！<br>
+      • <b>wb085(绕线4级起动)：</b><span class="m">30kW, 380V, n<sub>N</sub>=725(s<sub>N</sub>=0.03), E<sub>rN</sub>=257V, I<sub>rN</sub>=74.3A, T<sub>L</sub>=0.75T<sub>N</sub></span>，选 <span class="m">T<sub>1</sub>/T<sub>N</sub>=1.8</span>(<span class="m">m=4</span>)：公比 <b><span class="m">β=<sup>4</sup>√[T<sub>N</sub>/(s<sub>N</sub>·T<sub>1</sub>)]=<sup>4</sup>√[1/(0.03×1.8)]=2.07≈2.1</span></b>；切换 <span class="m">T<sub>2</sub>/T<sub>N</sub>=(T<sub>1</sub>/T<sub>N</sub>)/β≈0.9 &gt; 0.75</span>(满足起动)；<span class="m">R<sub>r</sub>≈s<sub>N</sub>E<sub>rN</sub>/(√3I<sub>rN</sub>)=0.067Ω</span>；各级总电阻 <span class="m">R<sub>总i</sub>=β<sup>i</sup>R<sub>r</sub></span>，每级切除阻值 <span class="m">r<sub>i</sub>=β<sup>i-1</sup>(β-1)R<sub>r</sub></span>。<br>
+      • <b>wb086(串阻调速)：</b><span class="m">R<sub>r</sub>=0.015Ω, I<sub>r</sub>=200A, n<sub>N</sub>=1475(s<sub>1</sub>=1/60)</span> → <span class="m">P<sub>em</sub>=3I<sub>r</sub>²R<sub>r</sub>/s<sub>1</sub>=108kW, T<sub>em</sub>=687.6N·m</span>；降到1200(<span class="m">s<sub>2</sub>=0.2</span>)：<span class="m">(R<sub>r</sub>+R<sub>n</sub>)/R<sub>r</sub>=s<sub>2</sub>/s<sub>1</sub>=12⇒R<sub>n</sub>=0.165Ω</span>；此时 <span class="m">I<sub>s</sub>, P<sub>em</sub>, P<sub>1</sub></span> 不变，<span class="m">P<sub>2</sub></span> 下降！
+    </div>
+
+    <div class="ex im-b">
+      <div class="ex-t">【PPT6-2(p37) &amp; 6-3(p40)】回馈与电源反接制动算阻</div>
+      • <b>PPT6-2(回馈串阻)：</b><span class="m">22kW, n<sub>N</sub>=723(n<sub>0</sub>=750, s<sub>N</sub>=0.036), R<sub>r</sub>=0.058Ω, T<sub>L</sub>=196N·m, n<sub>L</sub>=806</span>。<br>
+      <span class="m">T<sub>N</sub>=9550×22/723=291N·m</span>，<span class="m">s<sub>L</sub>=(750-806)/750=-0.0747</span>。因 <span class="m">|T<sub>L</sub>|&lt;T<sub>N</sub></span>，用线性式 <span class="m">R<sub>n</sub>=R<sub>r</sub>[(T<sub>N</sub>/T<sub>L</sub>)(s<sub>L</sub>/s<sub>N</sub>)-1]=0.058[(-291/-196)(-0.0747/0.036)-1]=0.12Ω</span>（注意回馈下放时 <span class="m">T<sub>L</sub></span> 取负 <span class="m">-196</span>！）。<br>
+      • <b>PPT6-3(电源反接停车，★必须用实用式!)：</b><span class="m">5kW, 960(n<sub>0</sub>=1000, s<sub>N</sub>=0.04), E<sub>rN</sub>=164V, I<sub>rN</sub>=20.6A, λ<sub>T</sub>=2.3</span>，起始制动转矩 <span class="m">2T<sub>N</sub></span>。<br>
+      ① <span class="m">R<sub>r</sub>≈E<sub>rN</sub>s<sub>N</sub>/(√3I<sub>rN</sub>)=0.18Ω</span>；<span class="m">s<sub>cr1</sub>=s<sub>N</sub>(λ<sub>T</sub>+√(λ<sub>T</sub>²-1))=0.17</span>；<br>
+      ② 反接瞬间 <span class="m">s<sub>2</sub>=(-1000-960)/(-1000)=1.96</span>（用反相序 <span class="m">n<sub>0</sub>'=-1000</span>！）；<br>
+      ③ 代入实用式 <span class="m">s<sub>2</sub>/s<sub>cr2</sub>+s<sub>cr2</sub>/s<sub>2</sub>=2λ<sub>T</sub>T<sub>N</sub>/T=2.3</span> → 解二次方程得 <span class="m">s<sub>cr2</sub>=3.37</span>(舍1.49因须 <span class="m">&gt;s<sub>2</sub></span>)；<br>
+      ④ <span class="m">R<sub>n</sub>=(s<sub>cr2</sub>/s<sub>cr1</sub>-1)R<sub>r</sub>=(3.37/0.17-1)×0.18=3.39Ω</span>！(若用线性近似得4.06Ω误差20%！)
+    </div>
+
+    <div class="ex im-b">
+      <div class="ex-t">【PPT6-4(p42-45) &amp; wb089】起重机提升+下放全题(双解法!)</div>
+      <b>PPT题：</b><span class="m">P<sub>N</sub>=40kW, n<sub>N</sub>=1464(n<sub>0</sub>=1500, s<sub>N</sub>=0.024), λ<sub>T</sub>=2.2, R<sub>r</sub>=0.06Ω</span>；提升 <span class="m">T<sub>L</sub>=T<sub>N</sub>=261N·m</span>，下放 <span class="m">T<sub>L</sub>=208N·m</span>。<br>
+      ① <b>提升低速 <span class="m">n<sub>B</sub>=0.25n<sub>N</sub>=366</span>：</b><span class="m">s<sub>L</sub>=(1500-366)/1500=0.756</span> → 线性式 <span class="m">R<sub>n</sub>=0.06(0.756/0.024-1)=1.83Ω</span>（或算 <span class="m">s<sub>cr1</sub>=0.1, s<sub>cr2</sub>=3.145⇒1.83Ω</span>）；<br>
+      ② <b>负相序固有高速下放：</b><span class="m">Δn<sub>N</sub>=36⇒Δn<sub>L</sub>=(208/261)×36=28.7</span> → <b><span class="m">n<sub>C</sub>=-1500-28.7=-1528.7</span></b>（<b>回馈制动</b>）；<br>
+      ③ <b>低速下放 <span class="m">n<sub>D</sub>=-366</span>(正相序)：</b><span class="m">s<sub>L</sub>=(1500-(-366))/1500=1.244&gt;1</span>（<b>倒拉反转反接制动</b>）。<br>
+      &nbsp;&nbsp;• 解法1(线性式，<span class="m">T<sub>L</sub>≤T<sub>N</sub></span>可用)：<span class="m">R<sub>n</sub>=0.06×[(261/208)×(1.244/0.024)-1]=3.84Ω</span>；<br>
+      &nbsp;&nbsp;• 解法2(精确实用式)：<span class="m">s<sub>cr2</sub>=s<sub>L</sub>[(T<sub>N</sub>/T<sub>L</sub>)λ<sub>T</sub>+√((T<sub>N</sub>/T<sub>L</sub>)²λ<sub>T</sub>²-1)]=6.6⇒R<sub>n</sub>=0.06(6.6/0.1-1)=3.9Ω</span>。<br>
+      • <b>wb089(同型)：</b><span class="m">20kW, 76A, n<sub>N</sub>=971(n<sub>0</sub>=1000), E<sub>rN</sub>=208V, T<sub>L</sub>=0.72T<sub>N</sub></span> → <span class="m">R<sub>r</sub>=s<sub>N</sub>E<sub>rN</sub>/(√3I<sub>rN</sub>)=0.063Ω</span>；① 固有 <span class="m">s<sub>L</sub>=0.72s<sub>N</sub>=0.0288</span>；② 串 <span class="m">0.88Ω</span> 得 <span class="m">s<sub>L</sub>'=0.43⇒n=570 r/min</span>。
+    </div>
+
+    <div class="ex im-b">
+      <div class="ex-t">【作业6-4/6-17/6-18/6-19 &amp; wb075】调压/变频/相序分析</div>
+      • <b>作业6-4(调频vs调压)：</b><span class="m">n<sub>0</sub>=1500, n<sub>N</sub>=1440(Δn<sub>N</sub>=60)</span>：(1) <span class="m">T<sub>L</sub>=0.8T<sub>N</sub>⇒Δn<sub>L</sub>=48</span>，降速至 <span class="m">1000</span> 则 <span class="m">n<sub>0</sub>'=1048⇒f'=1048×2/60=34.93Hz, U'=(380/50)×34.93=265.47V</span>；(2) 若 <span class="m">s<sub>cr</sub>=0.2</span>，降压最低稳速 <span class="m">n<sub>min</sub>=n<sub>0</sub>(1-s<sub>cr</sub>)=1200</span>，故不可调至1000！<br>
+      • <b>作业6-17/6-18：</b>6-17减载50%线性段 <span class="m">n'=1480, P<sub>2</sub>'=(0.5×1480/1460)P<sub>2</sub>=0.507P<sub>2</sub></span>；6-18 恒 <span class="m">E<sub>s</sub>/f</span> 变频 <span class="m">Δn</span> 不变(<span class="m">50Hz,2900→40Hz</span> 得 <span class="m">n<sub>0</sub>'=2400⇒n'=2300</span>)。<br>
+      • <b>作业6-19：</b>(1) <span class="m">U</span> 减半：<span class="m">n<sub>0</sub>, s<sub>cr</sub></span> 不变，<span class="m">T<sub>max</sub></span> 变为 <span class="m">1/4</span>；(2) <span class="m">U, f</span> 同时减半(恒<span class="m">U/f</span>)：<span class="m">n<sub>0</sub></span> 减半，<span class="m">s<sub>cr</sub></span> 变大，因 <span class="m">R<sub>s</sub></span> 压降影响 <span class="m">T<sub>max</sub></span> 变小。<br>
+      • <b>wb075：</b><span class="m">p=3, 50Hz, n=-1250</span>：① 正相序 <span class="m">n<sub>0</sub>=1000, s=2.25</span>(反接制动，必串大电阻限流，电与机全耗于转子电阻)；② 负相序 <span class="m">n<sub>0</sub>'=-1000, s'=-0.25</span>(回馈制动，无需串阻，机械能转电能回馈电网)。
+    </div>
+
+    <!-- ==================== CH7-8 SYNCHRONOUS EXAMPLES ==================== -->
+    <div class="sec-hd sy">Ch7-8 同步机 — 发电机与电动机计算</div>
+
+    <div class="ex sy-b">
+      <div class="ex-t">【PPT7-1(p17-18)】隐极同步发电机空/阻/容求 E<sub>a</sub></div>
+      <b>题：</b>36MVA, 20.8kV(Y接), <span class="m">X<sub>c</sub>=9Ω</span>，保持端电压额定：①空载；②纯阻36MW；③容性12Mvar。<br>
+      ① <span class="m">E<sub>a0</sub>=U<sub>s</sub>=20.8/√3=12kV</span>；② 纯阻 <span class="m">I<sub>a</sub>=(36M/3)/12k=1000A∠0°</span> → <span class="m">Ė<sub>a</sub>=12+j9×1=15kV∠36.9°</span>(<span class="m">I<sub>f</sub></span>增)；③ 纯容 <span class="m">I<sub>a</sub>=4M/12k=333A∠90°</span> → <span class="m">Ė<sub>a</sub>=12+j9×(0.333∠90°)=12-3=9kV</span>(<span class="m">I<sub>f</sub></span>减)。
+    </div>
+
+    <div class="ex sy-b">
+      <div class="ex-t">【PPT7-2(p3) &amp; 作业7-7/wb114】凸极发电机 E<sub>Q</sub> 标幺全法</div>
+      • <b>PPT7-2：</b><span class="m">X<sub>d</sub>=1.0, X<sub>q</sub>=0.6</span>(pu), 滞后0.8(<span class="m">φ=-36.9°</span>)。① <span class="m">U̇<sub>s</sub>=1∠0°, İ<sub>a</sub>=1∠-36.9°</span>；② <b><span class="m">Ė<sub>Q</sub>=1+j0.6×(1∠-36.9°)=1.36+j0.48=1.44∠19.4°</span></b> ⇒ <b><span class="m">δ=19.4°</span></b>；③ <span class="m">ψ=δ-φ=19.4°-(-36.9°)=56.3°</span>；④ <span class="m">I<sub>d</sub>=1·sin56.3°=0.832, I<sub>q</sub>=0.555</span>；⑤ <span class="m">E<sub>a</sub>=1.44+(1.0-0.6)×0.832=1.78 pu</span>！<br>
+      • <b>作业7-7/wb114：</b>325MVA, 26kV, 出力250MW, 滞后0.89(<span class="m">φ=-27.1°</span>), <span class="m">X<sub>d</sub>=1.95, X<sub>q</sub>=1.18, I<sub>f0</sub>=342A</span>。<br>
+      ① <span class="m">I<sub>N</sub>=7216.9A, I<sub>a</sub>=250/(√3×26×0.89)=6237.6A⇒I<sub>a,pu</sub>=0.864∠-27.1°</span>；② <span class="m">Ė<sub>Q</sub>=1+j1.18×0.864∠-27.1°=1.723∠31.8°</span> ⇒ <b><span class="m">δ=31.8°</span></b>(注作业图手误标-31.8°，发电机应为+31.8°!)；③ <span class="m">ψ=58.9°, I<sub>d</sub>=0.740</span> ⇒ <span class="m">E<sub>a,pu</sub>=1.723+(1.95-1.18)×0.740=2.29</span>；④ <span class="m">I<sub>f</sub>=2.29×342=783.2A</span>。
+    </div>
+
+    <div class="ex sy-b">
+      <div class="ex-t">【PPT7-3(p20) &amp; 作业7-6/wb110】测参 + 隐极储备</div>
+      • <b>PPT7-3：</b>Y接直流10V测25A→<span class="m">R<sub>s</sub>=10/(2×25)=0.2Ω</span>；同励磁开路540V短路300A→<span class="m">X<sub>c</sub>≈(540/√3)/300=1.04Ω</span>。<br>
+      • <b>作业7-6/wb110：</b>13.8kV, 10MVA, 滞后0.8, Y接, <span class="m">X<sub>c</sub>=12Ω, R<sub>s</sub>=1.5Ω</span>。<br>
+      <span class="m">U<sub>s</sub>=7.97kV, I<sub>a</sub>=418.4A∠-36.9°</span> → <span class="m">Ė<sub>a</sub>=7.97+(1.5+j12)×0.4184∠-36.9°=12.05kV∠17.6°</span> → <span class="m">P<sub>max</sub>=3×12.05×7.97/12=23.9MW</span> → 功率储备 <span class="m">(23.9-10)/10=139%</span>。
+    </div>
+
+    <div class="ex sy-b">
+      <div class="ex-t">【PPT8-1(p1-3) &amp; PPT8-2(p4-5)】隐/凸极电动机最大功率</div>
+      <b>题：</b>2000hp, 2300V(Y), 30极(p=15), 60Hz, <span class="m">cosφ=1, X<sub>d</sub>=1.95Ω, X<sub>q</sub>=1.4Ω</span>。<br>
+      ① 隐极(<span class="m">X<sub>c</sub>=1.95</span>)：<span class="m">P=2000×0.746=1492kW</span>，<span class="m">U<sub>s</sub>=2300/√3=1328V, I<sub>a</sub>=374A</span>；<span class="m">E<sub>a</sub>=√[1328²+(374×1.95)²]=1515V</span>；<span class="m">P<sub>max</sub>=3×1328×1515/1.95=3096kW</span>；<span class="m">Ω=2π×(60×60/15)/60=8π rad/s</span> → <span class="m">T<sub>max</sub>=P<sub>max</sub>/Ω=123.2kN·m</span>；(若由 <span class="m">X<sub>cg</sub>=2.65Ω</span> 发电机单机供电：<span class="m">E<sub>ag</sub>=√[1328²+(374×2.65)²]=1657V, P<sub>max</sub>=3E<sub>ag</sub>E<sub>a</sub>/(X<sub>cg</sub>+X<sub>c</sub>)=1638kW, T<sub>max</sub>=65.2kN·m</span>)；<br>
+      ② 凸极(<span class="m">X<sub>q</sub>=1.4</span>)：<span class="m">Ė<sub>Q</sub>=1328-j374×1.4=1428∠-21.5°</span>(<span class="m">δ=-21.5°</span>)，<span class="m">I<sub>d</sub>=374sin21.5°=137A</span> → <span class="m">E<sub>a</sub>=1428+137×0.55=1503V</span>；列 <span class="m">P<sub>em</sub>=3071sin(-δ)+533sin(-2δ) kW</span>，求导 <span class="m">3071cos(-δ)+1066(2cos²δ-1)=0</span> 解得 <span class="m">-δ=73.2°, P<sub>max</sub>=3240kW</span>。
+    </div>
+
+    <div class="ex sy-b">
+      <div class="ex-t">【PPT8-3/8-5 &amp; 作业8-21/8-22】变负载 vs 变励磁(核心!)</div>
+      <b>共性：</b>208V(Δ接 <span class="m">U<sub>s</sub>=208V</span>!), <span class="m">X<sub>c</sub>=2.5Ω, P<sub>Fe</sub>=1kW, P<sub>fv</sub>=1.5kW</span>，初始15hp → <span class="m">P<sub>1</sub>=15×0.746+2.5=13.69kW</span>。<br>
+      • <b>PPT8-3/作业8-21(恒励增载)：</b>先求初态 <span class="m">Ė<sub>a</sub>=U̇<sub>s</sub>-jX<sub>c</sub>İ<sub>a</sub></span>（8-3超前0.8得 <span class="m">255∠-12.4°V</span>；8-21滞后0.85得 <span class="m">182∠-17.5°V</span>）。增载(加倍 <span class="m">P<sub>1</sub>'=24.88kW</span>; 增60% <span class="m">P<sub>1</sub>'=20.404kW</span>)后 <span class="m">E<sub>a</sub></span> 幅值不变！用 <b><span class="m">sin(-δ')=X<sub>c</sub>P<sub>1</sub>'/(3U<sub>s</sub>E<sub>a</sub>)</span></b> 求新 <span class="m">δ'</span>（-23° / -18.7°）→ <b><span class="m">İ<sub>a</sub>'=(U̇<sub>s</sub>-E<sub>a</sub>∠δ')/(jX<sub>c</sub>)</span></b>（<span class="m">41.2∠15°</span> 超前0.966 / <span class="m">35.35∠22.3°</span> 超前0.925）。<br>
+      • <b>PPT8-5/作业8-22(恒载变励)：</b>磁通增25%(<span class="m">E<sub>a2</sub>=1.25E<sub>a1</sub>=227.5</span>) 或增20%(<span class="m">E<sub>a2</sub>=218.4</span>)。利用 <b><span class="m">E<sub>a2</sub>sinδ<sub>2</sub>=E<sub>a1</sub>sinδ<sub>1</sub></span></b>（如 <span class="m">sinδ<sub>2</sub>=(182/227.5)sin(-17.5°)⇒δ<sub>2</sub>=-13.9°</span>）→ 再算 <span class="m">İ<sub>a2</sub>=(U̇<sub>s</sub>-E<sub>a2</sub>∠δ<sub>2</sub>)/(jX<sub>c</sub>)</span>（<span class="m">22.5∠13.2°</span> 超前0.974 / <span class="m">21.9∠3.6°</span> 超前0.998）。
+    </div>
+
+    <div class="ex sy-b">
+      <div class="ex-t">【PPT8-4(p16) &amp; wb104 &amp; 作业8-18/19/20/24】无功补偿等</div>
+      • <b>PPT8-4：</b>三电机(480V) <span class="m">P<sub>1</sub>=100kW(0.78滞), P<sub>2</sub>=200kW(0.8滞), P<sub>3</sub>=150kW</span>；<span class="m">Q=P·tanφ</span>(滞正超负)！<span class="m">Q<sub>1</sub>=80.2, Q<sub>2</sub>=150</span>。① 同机0.85滞(<span class="m">Q<sub>3</sub>=+93</span>)：<span class="m">Q<sub>∑</sub>=323.2, PF=0.812滞, I<sub>L</sub>=667A</span>；② 调0.85超(<span class="m">Q<sub>3</sub>=-93</span>)：<span class="m">Q<sub>∑</sub>=137.2, PF=0.957滞, I<sub>L</sub>=566A</span>，线损(<span class="m">3I<sub>L</sub>²R<sub>L</sub></span>)降 <b>28.5%</b>！<br>
+      • <b>wb104 / 作业8-18(全补偿至PF=1)：</b>wb104：负载3000kW滞0.65(<span class="m">Q<sub>L</sub>=3507kvar</span>)，电机出力2500kW(略损耗<span class="m">P<sub>3</sub>=2500</span>或加40kW)，需发 <span class="m">Q<sub>3</sub>=-3507kvar</span> → <span class="m">S=√(P<sub>3</sub>²+Q<sub>3</sub>²)=4330kVA, cosφ=P<sub>3</sub>/S=0.587超前, I<sub>L</sub>=S/(√3×10k)=249.8A</span>。8-18：10MW从滞0.8调至0.9须补偿 <span class="m">Q=P(tanφ<sub>1</sub>-tanφ<sub>2</sub>)=2656.8kvar, S=√(P²+Q²)=4801.9kVA</span>。<br>
+      • <b>作业8-19/20/24：</b>8-19 调PF至0.8超(<span class="m">I<sub>a</sub>'cosφ=I<sub>a</sub>⇒I<sub>a</sub>'=50/0.8=62.5A</span>)；8-20 知 <span class="m">U̇<sub>s</sub>=480∠0°, Ė<sub>a</sub>=460∠-8°</span>（<span class="m">U̇<sub>s</sub></span>超前<span class="m">Ė<sub>a</sub></span>⇒<b>电动机</b>），<span class="m">İ<sub>a</sub>=(U̇<sub>s</sub>-Ė<sub>a</sub>)/(R<sub>c</sub>+jX<sub>c</sub>)=33.6∠-9.6°A</span>, <span class="m">P=47.7kW, Q=-8.07kvar</span>；8-24 <span class="m">15≤f≤50Hz, P<sub>max</sub>=3E<sub>a</sub>U<sub>s</sub>/X<sub>c</sub>=135.6kW</span>。
+    </div>
+
+    <div class="box warn">
+      <b>【考场计算 5 条防坑红线 — 动笔前必看!】</b><br>
+      1. <b>Y vs Δ 相/线值铁律：</b>铭牌额定 <span class="m">U<sub>N</sub>, I<sub>N</sub></span> 恒为线值！<b>Y接</b>：<span class="m">U<sub>ph</sub>=U<sub>L</sub>/√3, I<sub>ph</sub>=I<sub>L</sub></span>；<b>Δ接</b>：<span class="m">U<sub>ph</sub>=U<sub>L</sub>, I<sub>ph</sub>=I<sub>L</sub>/√3</span>！三相功率恒为 <span class="m">P=√3U<sub>L</sub>I<sub>L</sub>cosφ = 3U<sub>ph</sub>I<sub>ph</sub>cosφ</span>。<br>
+      2. <b>马力与转矩常数：</b><b><span class="m">1 hp = 746 W</span></b>；<span class="m">T=9.55P<sub>(W)</sub>/n = 9550P<sub>(kW)</sub>/n</span>（勿漏千倍！）。<br>
+      3. <b>异步机略励磁阻抗时转子电阻估算：</b><span class="m">R<sub>r</sub> ≈ s<sub>N</sub>E<sub>rN</sub>/(√3I<sub>rN</sub>)</span>（因转子开路电压 <span class="m">E<sub>rN</sub></span> 是线值，相值除 <span class="m">√3</span>）。<br>
+      4. <b>直流制动(电动机惯例)：</b>电源反接 <span class="m">U=-U<sub>N</sub>, E<sub>a</sub>&gt;0, I<sub>a</sub>&lt;0</span>；能耗 <span class="m">U=0, E<sub>a</sub>&gt;0, I<sub>a</sub>&lt;0</span>；倒拉反转 <span class="m">U=+U<sub>N</sub>, n&lt;0⇒E<sub>a</sub>&lt;0, I<sub>a</sub>=+kI<sub>N</sub>&gt;0</span>。<br>
+      5. <b>同步机符号：</b>以 <span class="m">U̇<sub>s</sub>=∠0°</span> 为参考：滞后电流 <span class="m">İ<sub>a</sub>=∠-|φ|</span>，超前 <span class="m">İ<sub>a</sub>=∠+|φ|</span>；发电 <span class="m">δ&gt;0</span> (<span class="m">Ė<sub>a</sub>=U̇<sub>s</sub>+jX<sub>c</sub>İ<sub>a</sub></span>)，电动 <span class="m">δ&lt;0</span> (<span class="m">Ė<sub>a</sub>=U̇<sub>s</sub>-jX<sub>c</sub>İ<sub>a</sub></span>)；感性无功 <span class="m">Q&gt;0</span>，容性超前无功 <span class="m">Q&lt;0</span>。
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
